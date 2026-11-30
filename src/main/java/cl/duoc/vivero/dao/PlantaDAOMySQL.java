@@ -28,6 +28,14 @@ public class PlantaDAOMySQL implements PlantaDAO {
             "INSERT INTO planta (id_tipo, nombre, altura_cm, cantidad, volumen_maceta_litros, "
             + "especie, resistente_heladas, lista_para_despacho) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_UPDATE =
+            "UPDATE planta SET id_tipo = ?, nombre = ?, altura_cm = ?, cantidad = ?, "
+            + "volumen_maceta_litros = ?, especie = ?, resistente_heladas = ?, "
+            + "lista_para_despacho = ? "
+            + "WHERE id = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM planta WHERE id = ?";
+
     // Obtener todas
     @Override
     public List<Planta> obtenerTodos() throws PersistenciaException {
@@ -59,13 +67,34 @@ public class PlantaDAOMySQL implements PlantaDAO {
     // Actualizar
     @Override
     public void actualizar(Planta planta) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_UPDATE)) {
+            asignarParametros(ps, planta);
+            ps.setInt(9, planta.getId());
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar la planta " + planta.getNombre() + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo actualizar: no existe la planta con id " + planta.getId() + ".");
+        }
     }
 
     // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, id);
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar la planta con id " + id + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo eliminar: no existe la planta con id " + id + ".");
+        }
     }
 
     // Apoyo: fila -> objeto
