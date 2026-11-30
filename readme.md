@@ -61,11 +61,11 @@ Las ramas de los ejercicios no contienen `docs/`.
 
 | Ejercicio | Manual |
 |---|---|
-| ej01-excursiones | [Markdown](docs/manuales/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales/ej01-excursiones/MANUAL.pdf) |
+| ej01-excursiones | [Markdown](docs/manuales/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales/ej01-excursiones/ej01_MANUAL.pdf) |
 | ej02-carreteras | pendiente |
-| ej03-capacitacion | [Markdown](docs/manuales/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales/ej03-capacitacion/MANUAL.pdf) |
-| ej04-vivero | [Markdown](docs/manuales/ej04-vivero/MANUAL.md) · [PDF](docs/manuales/ej04-vivero/MANUAL.pdf) |
-| ej05-peliculas | [Markdown](docs/manuales/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales/ej05-peliculas/MANUAL.pdf) |
+| ej03-capacitacion | [Markdown](docs/manuales/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales/ej03-capacitacion/ej03_MANUAL.pdf) |
+| ej04-vivero | [Markdown](docs/manuales/ej04-vivero/MANUAL.md) · [PDF](docs/manuales/ej04-vivero/ej04_MANUAL.pdf) |
+| ej05-peliculas | [Markdown](docs/manuales/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales/ej05-peliculas/ej05_MANUAL.pdf) |
 
 | Ejercicio | Enunciado original |
 |---|---|
