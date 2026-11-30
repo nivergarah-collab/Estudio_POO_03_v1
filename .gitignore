@@ -1,0 +1,19 @@
+# Compilación de Maven
+target/
+
+# Archivos de los IDE
+.idea/
+*.iml
+.vscode/
+nbproject/
+.settings/
+.classpath
+.project
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Datos generados al ejecutar (EP2)
+cursos_certificados.json
+cursos_libres.json
