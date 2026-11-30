@@ -1,6 +1,7 @@
 package cl.duoc.vivero.controller;
 
 import cl.duoc.vivero.dao.PlantaDAO;
+import cl.duoc.vivero.dao.PlantaDAOMySQL;
 import cl.duoc.vivero.dao.PersistenciaException;
 import cl.duoc.vivero.model.Despachable;
 import cl.duoc.vivero.model.Planta;
@@ -31,7 +32,7 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    private final PlantaDAO dao = null;
+    private final PlantaDAO dao = new PlantaDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
