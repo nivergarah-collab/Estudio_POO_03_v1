@@ -27,11 +27,6 @@ import java.util.Locale;
  */
 public class MainController {
 
-    // =====================================================================
-    // EA3: asigna aquí tu implementación de FuncionDAO
-    //      (por ejemplo: = new MiImplementacionDAO();).
-    //      No es necesario modificar ninguna otra parte de esta clase.
-    // =====================================================================
     private final FuncionDAO dao = new FuncionDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");

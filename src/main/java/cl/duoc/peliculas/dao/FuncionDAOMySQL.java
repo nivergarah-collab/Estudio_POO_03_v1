@@ -14,12 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FuncionDAOMySQL implements FuncionDAO {
-
-    // Tipos de la tabla tipo_funcion
     private static final int TIPO_REGULAR = 1;
     private static final int TIPO_POPULAR = 2;
 
-    // Sentencias SQL
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, pelicula, duracion_min, entradas, sala, es_3d, distribuidora, "
             + "dias_en_cartelera, reembolsada FROM funcion ORDER BY id";
@@ -35,7 +32,6 @@ public class FuncionDAOMySQL implements FuncionDAO {
 
     private static final String SQL_DELETE = "DELETE FROM funcion WHERE id = ?";
 
-    // Obtener todas
     @Override
     public List<Funcion> obtenerTodos() throws PersistenciaException {
         List<Funcion> funciones = new ArrayList<>();
@@ -51,7 +47,6 @@ public class FuncionDAOMySQL implements FuncionDAO {
         return funciones;
     }
 
-    // Insertar
     @Override
     public void insertar(Funcion funcion) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
@@ -63,7 +58,6 @@ public class FuncionDAOMySQL implements FuncionDAO {
         }
     }
 
-    // Actualizar
     @Override
     public void actualizar(Funcion funcion) throws PersistenciaException {
         int filas;
@@ -80,7 +74,6 @@ public class FuncionDAOMySQL implements FuncionDAO {
         }
     }
 
-    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         int filas;
@@ -96,7 +89,6 @@ public class FuncionDAOMySQL implements FuncionDAO {
         }
     }
 
-    // Apoyo: fila -> objeto
     private Funcion crearFuncion(ResultSet rs) throws SQLException {
         Funcion funcion;
         if (rs.getInt("id_tipo") == TIPO_REGULAR) {
@@ -122,7 +114,6 @@ public class FuncionDAOMySQL implements FuncionDAO {
         return funcion;
     }
 
-    // Apoyo: objeto -> parámetros 1 a 9 (insertar y actualizar)
     private void asignarParametros(PreparedStatement ps, Funcion funcion) throws SQLException {
         ps.setString(2, funcion.getPelicula());
         ps.setInt(3, funcion.getDuracionMin());
