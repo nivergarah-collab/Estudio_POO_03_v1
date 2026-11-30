@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +23,10 @@ public class FuncionDAOMySQL implements FuncionDAO {
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, pelicula, duracion_min, entradas, sala, es_3d, distribuidora, "
             + "dias_en_cartelera, reembolsada FROM funcion ORDER BY id";
+
+    private static final String SQL_INSERT =
+            "INSERT INTO funcion (id_tipo, pelicula, duracion_min, entradas, sala, es_3d, "
+            + "distribuidora, dias_en_cartelera, reembolsada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     // Obtener todas
     @Override
@@ -42,7 +47,13 @@ public class FuncionDAOMySQL implements FuncionDAO {
     // Insertar
     @Override
     public void insertar(Funcion funcion) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
+            asignarParametros(ps, funcion);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo insertar la función " + funcion.getPelicula() + ".", e);
+        }
     }
 
     // Actualizar
@@ -81,5 +92,27 @@ public class FuncionDAOMySQL implements FuncionDAO {
         }
         funcion.setId(rs.getInt("id"));
         return funcion;
+    }
+
+    // Apoyo: objeto -> parámetros 1 a 9 (insertar y actualizar)
+    private void asignarParametros(PreparedStatement ps, Funcion funcion) throws SQLException {
+        ps.setString(2, funcion.getPelicula());
+        ps.setInt(3, funcion.getDuracionMin());
+        ps.setInt(4, funcion.getEntradas());
+        if (funcion instanceof FuncionRegular regular) {
+            ps.setInt(1, TIPO_REGULAR);
+            ps.setString(5, regular.getSala());
+            ps.setBoolean(6, regular.isEs3D());
+            ps.setNull(7, Types.VARCHAR);
+            ps.setNull(8, Types.INTEGER);
+            ps.setNull(9, Types.BOOLEAN);
+        } else if (funcion instanceof FuncionPopular popular) {
+            ps.setInt(1, TIPO_POPULAR);
+            ps.setNull(5, Types.VARCHAR);
+            ps.setNull(6, Types.BOOLEAN);
+            ps.setString(7, popular.getDistribuidora());
+            ps.setInt(8, popular.getDiasEnCartelera());
+            ps.setBoolean(9, popular.estaReembolsada());
+        }
     }
 }
