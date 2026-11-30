@@ -1,22 +1,18 @@
 package cl.duoc.capacitacion.model;
 
 /**
- * Curso libre dictado por la empresa.
- * Costo del curso: base $45.000; si la cantidad de inscritos supera 20, recargo del 10%.
+ * Curso libre.
+ * <p>
+ * Costo: base de $45.000; si los inscritos superan 20, se incrementa en un 10%.
  */
 public class CursoLibre extends Curso {
 
+    public static final String TIPO = "Libre";
     private static final double COSTO_BASE = 45000;
-    private static final double RECARGO_INSCRITOS = 0.10;
+    private static final double RECARGO = 0.10;
     private static final int LIMITE_INSCRITOS = 20;
 
     private int inscritos;
-
-    /**
-     * Constructor sin parámetros, requerido para reconstruir objetos.
-     */
-    public CursoLibre() {
-    }
 
     public CursoLibre(String codigo, int duracionHoras, int cupoMaximo, int inscritos) {
         super(codigo, duracionHoras, cupoMaximo);
@@ -28,19 +24,23 @@ public class CursoLibre extends Curso {
     }
 
     public void setInscritos(int inscritos) {
+        if (inscritos < 0) {
+            throw new IllegalArgumentException("Los inscritos no pueden ser negativos.");
+        }
         this.inscritos = inscritos;
     }
 
     @Override
-    public double calcularCosto() {
-        if (inscritos > LIMITE_INSCRITOS) {
-            return COSTO_BASE + COSTO_BASE * RECARGO_INSCRITOS;
-        }
-        return COSTO_BASE;
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override
-    public String getTipo() {
-        return "Curso Libre";
+    public double calcularCosto() {
+        double costo = COSTO_BASE;
+        if (inscritos > LIMITE_INSCRITOS) {
+            costo += COSTO_BASE * RECARGO;
+        }
+        return costo;
     }
 }

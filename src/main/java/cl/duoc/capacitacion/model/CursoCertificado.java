@@ -1,28 +1,27 @@
 package cl.duoc.capacitacion.model;
 
 /**
- * Curso certificado dictado por la empresa. Participa en el proceso de emisión de diplomas.
- * Costo del curso: base $85.000; si la evaluación final no está al día, recargo del 20%.
+ * Curso certificado: participa en el proceso de emisión de diplomas.
+ * <p>
+ * Costo: base de $85.000; si la evaluación final no está al día, se incrementa en un 20%.
+ * El diploma no se indica en el constructor: un curso nuevo parte sin diploma y
+ * se registra con emitirDiploma().
  */
 public class CursoCertificado extends Curso implements ConDiploma {
 
+    public static final String TIPO = "Certificado";
     private static final double COSTO_BASE = 85000;
-    private static final double RECARGO_EVALUACION_PENDIENTE = 0.20;
+    private static final double RECARGO = 0.20;
 
     private String entidadCertificadora;
     private boolean evaluacionAlDia;
     private boolean diplomaEmitido;
 
-    /**
-     * Constructor sin parámetros, requerido para reconstruir objetos.
-     */
-    public CursoCertificado() {
-    }
-
-    public CursoCertificado(String codigo, int duracionHoras, int cupoMaximo, String entidadCertificadora, boolean evaluacionAlDia) {
+    public CursoCertificado(String codigo, int duracionHoras, int cupoMaximo,
+                            String entidadCertificadora, boolean evaluacionAlDia) {
         super(codigo, duracionHoras, cupoMaximo);
         setEntidadCertificadora(entidadCertificadora);
-        setEvaluacionAlDia(evaluacionAlDia);
+        this.evaluacionAlDia = evaluacionAlDia;
         this.diplomaEmitido = false;
     }
 
@@ -31,7 +30,10 @@ public class CursoCertificado extends Curso implements ConDiploma {
     }
 
     public void setEntidadCertificadora(String entidadCertificadora) {
-        this.entidadCertificadora = entidadCertificadora;
+        if (entidadCertificadora == null || entidadCertificadora.isBlank()) {
+            throw new IllegalArgumentException("La entidad certificadora no puede estar vacía.");
+        }
+        this.entidadCertificadora = entidadCertificadora.trim();
     }
 
     public boolean isEvaluacionAlDia() {
@@ -53,15 +55,16 @@ public class CursoCertificado extends Curso implements ConDiploma {
     }
 
     @Override
-    public double calcularCosto() {
-        if (evaluacionAlDia) {
-            return COSTO_BASE;
-        }
-        return COSTO_BASE + COSTO_BASE * RECARGO_EVALUACION_PENDIENTE;
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override
-    public String getTipo() {
-        return "Curso Certificado";
+    public double calcularCosto() {
+        double costo = COSTO_BASE;
+        if (!evaluacionAlDia) {
+            costo += COSTO_BASE * RECARGO;
+        }
+        return costo;
     }
 }

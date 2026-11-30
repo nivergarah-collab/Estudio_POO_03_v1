@@ -1,69 +1,80 @@
-PROYECTO BASE - EVALUACIÓN PARCIAL 2
-Empresa de capacitación - DSY1102 Programación Orientada a Objetos
-======================================================================
+EMPRESA DE CAPACITACIÓN - PROYECTO BASE EA3
+=================================================================
 
-CONTENIDO
----------
-pom.xml                                      Proyecto Maven configurado para Java 21, con las
-                                             dependencias de JavaFX ya incluidas.
-src/main/java/cl/duoc/capacitacion/
-    Launcher.java                            Punto de entrada: ejecuta esta clase para iniciar la aplicación.
-    App.java                                 Aplicación JavaFX: carga la vista principal y abre la ventana.
-src/main/java/cl/duoc/capacitacion/model/    Modelo del sistema (ya implementado y probado):
-    ConDiploma.java
-    Curso.java
-    CursoCertificado.java
-    CursoLibre.java
-src/main/resources/cl/duoc/capacitacion/view/  Carpeta para las vistas FXML.
+Ejecución: clase cl.duoc.capacitacion.Launcher (o mvn javafx:run).
+Mientras no asignes tu implementación de CursoDAO, la ventana se abre
+y el área de mensajes indica que aún no hay una implementación asignada.
 
-CÓMO ABRIR EL PROYECTO EN INTELLIJ IDEA
----------------------------------------
-1. Descomprime este archivo en una carpeta de trabajo.
-2. En IntelliJ IDEA: File > Open... y selecciona la carpeta Capacitacion_EP2_Base.
-3. Si IntelliJ lo pregunta, elige "Trust Project" y abre el proyecto como proyecto Maven.
-4. Verifica que el JDK del proyecto sea 21 (File > Project Structure > Project).
 
-CÓMO EJECUTAR LA APLICACIÓN
----------------------------
-- Ejecuta la clase Launcher (botón Run junto al método main).
-- La clase App carga la vista principal desde:
-      src/main/resources/cl/duoc/capacitacion/view/main-view.fxml
-  Debes crear ese archivo con Scene Builder. Mientras no exista, la aplicación
-  se detiene con el mensaje "No se encontró la vista principal".
-
-LO QUE DEBES AGREGAR AL pom.xml
--------------------------------
-- La dependencia de la librería Gson, en el lugar indicado por el comentario.
-  Luego recarga el proyecto Maven (ícono "Load Maven Changes" o
-  clic derecho en pom.xml > Maven > Reload Project).
-
-IMPORTANTE
+ESTRUCTURA
 ----------
-- No modifiques la lógica de las clases del modelo.
-- No es necesario modificar Launcher ni App.
-- Puedes agregar tus propios paquetes, clases y recursos al proyecto.
+cl.duoc.capacitacion
+  Launcher, App              Inicio de la aplicación (no modificar).
+  model/                     Curso, CursoCertificado, CursoLibre, ConDiploma (no modificar).
+  dao/                       CursoDAO y PersistenciaException (no modificar).
+  conexion/ConexionBD        Datos de conexión: COMPLETAR.
+  controller/MainController  Controlador de la ventana: asignar el DAO
+                             (marca "EA3"); no modificar el resto.
+resources/cl/duoc/capacitacion/view
+  main-view.fxml             Ventana principal (no modificar).
+pom.xml                      Agregar el conector JDBC (marca "EA3").
+scripts/                     capacitacion_mysql.sql y capacitacion_oracle.sql:
+                             ejecuta el de tu motor (no modificar).
 
-OPERACIONES DISPONIBLES EN EL MODELO
-------------------------------------
-Curso (clase abstracta)
-    getCodigo()        / setCodigo(String)
-    getDuracionHoras() / setDuracionHoras(int)
-    getCupoMaximo()    / setCupoMaximo(int)
-    calcularCosto()   costo del curso según el tipo de curso
-    getTipo()         "Curso Certificado" o "Curso Libre"
-    toString()        código y duración del curso
-    Los métodos set rechazan datos inválidos con un mensaje que explica el motivo:
-        código:   no puede ser nulo ni vacío
-        duración: entre 4 y 200 horas
-        cupo:     mayor que cero
 
-CursoCertificado (extiende Curso, implementa ConDiploma)
-    CursoCertificado(codigo, duracionHoras, cupoMaximo, entidadCertificadora, evaluacionAlDia)
-    getEntidadCertificadora() / setEntidadCertificadora(String)
-    isEvaluacionAlDia()       / setEvaluacionAlDia(boolean)
-    tieneDiplomaEmitido()
-    emitirDiploma()
+MODELO
+------
+Curso (abstracta)
+  int getId() / void setId(int id)                    0 mientras no está almacenado.
+  String getCodigo() / setCodigo(String)              No nulo ni vacío.
+  int getDuracionHoras() / setDuracionHoras(int)      Entre 4 y 200 horas.
+  int getCupoMaximo() / setCupoMaximo(int)            Mayor que cero.
+  String getTipo()                                    "Certificado" o "Libre".
+  double calcularCosto()                              Costo del curso, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
 
-CursoLibre (extiende Curso)
-    CursoLibre(codigo, duracionHoras, cupoMaximo, inscritos)
-    getInscritos() / setInscritos(int)
+CursoCertificado extends Curso implements ConDiploma
+  CursoCertificado(String codigo, int duracionHoras, int cupoMaximo,
+                   String entidadCertificadora, boolean evaluacionAlDia)
+  String getEntidadCertificadora() / setEntidadCertificadora(String)   No vacía.
+  boolean isEvaluacionAlDia() / setEvaluacionAlDia(boolean)
+  boolean tieneDiplomaEmitido()
+  void emitirDiploma()           Un curso nuevo parte sin diploma; este método lo registra.
+  Costo: $85.000; +20% si la evaluación final no está al día.
+
+CursoLibre extends Curso
+  CursoLibre(String codigo, int duracionHoras, int cupoMaximo, int inscritos)
+  int getInscritos() / setInscritos(int)                   No negativo.
+  Costo: $45.000; +10% si los inscritos superan 20.
+
+ConDiploma (interfaz)
+  boolean tieneDiplomaEmitido()
+  void emitirDiploma()
+
+
+ACCESO A DATOS
+--------------
+CursoDAO (interfaz)
+  List<Curso> obtenerTodos()   Todos los cursos, cada uno como CursoCertificado
+                               o CursoLibre, con todos sus datos y su id.
+  void insertar(Curso c)       Guarda un curso nuevo (el id lo genera la BD).
+  void actualizar(Curso c)     Modifica el curso con el mismo id.
+  void eliminar(int id)        Elimina el curso con ese id.
+  Todas lanzan PersistenciaException si la operación no puede completarse.
+
+PersistenciaException(String mensaje)
+PersistenciaException(String mensaje, Throwable causa)
+  La ventana muestra getMessage() en el área de mensajes.
+
+ConexionBD
+  static Connection getConnection() throws SQLException
+  Entrega una conexión abierta con los datos URL, USUARIO y CLAVE.
+  Quien la utiliza debe cerrarla.
+
+
+BASE DE DATOS
+-------------
+tipo_curso (id_tipo, descripcion)          1 = Certificado, 2 = Libre
+curso      (id, id_tipo, codigo, duracion_horas, cupo_maximo,
+            entidad_certificadora, evaluacion_al_dia, diploma_emitido,  <- solo Certificado
+            inscritos)                                                   <- solo Libre

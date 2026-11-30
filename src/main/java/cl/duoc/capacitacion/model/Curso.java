@@ -1,26 +1,36 @@
 package cl.duoc.capacitacion.model;
 
 /**
- * Representa a cualquier curso dictado por la empresa de capacitación.
- * Define los datos comunes y delega en cada tipo de curso el cálculo del
- * costo del curso.
+ * Datos comunes de todos los cursos dictados por la empresa de capacitación.
+ * <p>
+ * El identificador (id) vale 0 mientras el curso no ha sido almacenado.
+ * Los métodos set rechazan los datos inválidos con una IllegalArgumentException
+ * cuyo mensaje explica el motivo.
  */
 public abstract class Curso {
 
+    private int id;
     private String codigo;
     private int duracionHoras;
     private int cupoMaximo;
 
-    /**
-     * Constructor sin parámetros, requerido para reconstruir objetos.
-     */
-    protected Curso() {
-    }
-
-    public Curso(String codigo, int duracionHoras, int cupoMaximo) {
+    protected Curso(String codigo, int duracionHoras, int cupoMaximo) {
         setCodigo(codigo);
         setDuracionHoras(duracionHoras);
         setCupoMaximo(cupoMaximo);
+    }
+
+    /** @return identificador (0 si aún no ha sido almacenado). */
+    public int getId() {
+        return id;
+    }
+
+    /** @param id identificador asignado al almacenar el curso (no negativo). */
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
+        }
+        this.id = id;
     }
 
     public String getCodigo() {
@@ -28,8 +38,8 @@ public abstract class Curso {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null || codigo.trim().isEmpty()) {
-            throw new IllegalArgumentException("El código no puede ser nulo ni vacío.");
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código no puede estar vacío.");
         }
         this.codigo = codigo.trim();
     }
@@ -56,22 +66,9 @@ public abstract class Curso {
         this.cupoMaximo = cupoMaximo;
     }
 
-    /**
-     * Calcula el costo del curso según las reglas propias de cada tipo de curso.
-     *
-     * @return costo del curso en pesos
-     */
-    public abstract double calcularCosto();
-
-    /**
-     * Retorna el nombre del tipo de curso (por ejemplo, "Curso Certificado" o "Curso Libre").
-     *
-     * @return tipo de curso
-     */
+    /** @return tipo del curso: "Certificado" o "Libre". */
     public abstract String getTipo();
 
-    @Override
-    public String toString() {
-        return "Código: " + codigo + " | Duración: " + duracionHoras + " horas";
-    }
+    /** @return costo del curso, en pesos. */
+    public abstract double calcularCosto();
 }
