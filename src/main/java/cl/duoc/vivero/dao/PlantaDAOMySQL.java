@@ -14,12 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlantaDAOMySQL implements PlantaDAO {
-
-    // Tipos de la tabla tipo_planta
     private static final int TIPO_INTERIOR = 1;
     private static final int TIPO_EXTERIOR = 2;
 
-    // Sentencias SQL
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, nombre, altura_cm, cantidad, volumen_maceta_litros, especie, "
             + "resistente_heladas, lista_para_despacho FROM planta ORDER BY id";
@@ -36,7 +33,6 @@ public class PlantaDAOMySQL implements PlantaDAO {
 
     private static final String SQL_DELETE = "DELETE FROM planta WHERE id = ?";
 
-    // Obtener todas
     @Override
     public List<Planta> obtenerTodos() throws PersistenciaException {
         List<Planta> plantas = new ArrayList<>();
@@ -52,7 +48,6 @@ public class PlantaDAOMySQL implements PlantaDAO {
         return plantas;
     }
 
-    // Insertar
     @Override
     public void insertar(Planta planta) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
@@ -64,7 +59,6 @@ public class PlantaDAOMySQL implements PlantaDAO {
         }
     }
 
-    // Actualizar
     @Override
     public void actualizar(Planta planta) throws PersistenciaException {
         int filas;
@@ -81,7 +75,6 @@ public class PlantaDAOMySQL implements PlantaDAO {
         }
     }
 
-    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         int filas;
@@ -97,7 +90,6 @@ public class PlantaDAOMySQL implements PlantaDAO {
         }
     }
 
-    // Apoyo: fila -> objeto
     private Planta crearPlanta(ResultSet rs) throws SQLException {
         Planta planta;
         if (rs.getInt("id_tipo") == TIPO_INTERIOR) {
@@ -122,7 +114,6 @@ public class PlantaDAOMySQL implements PlantaDAO {
         return planta;
     }
 
-    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
     private void asignarParametros(PreparedStatement ps, Planta planta) throws SQLException {
         ps.setString(2, planta.getNombre());
         ps.setInt(3, planta.getAlturaCm());
