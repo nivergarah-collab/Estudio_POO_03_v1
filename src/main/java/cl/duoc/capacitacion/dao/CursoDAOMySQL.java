@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +23,10 @@ public class CursoDAOMySQL implements CursoDAO {
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, codigo, duracion_horas, cupo_maximo, entidad_certificadora, "
             + "evaluacion_al_dia, diploma_emitido, inscritos FROM curso ORDER BY id";
+
+    private static final String SQL_INSERT =
+            "INSERT INTO curso (id_tipo, codigo, duracion_horas, cupo_maximo, entidad_certificadora, "
+            + "evaluacion_al_dia, diploma_emitido, inscritos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     // Obtener todos
     @Override
@@ -42,7 +47,13 @@ public class CursoDAOMySQL implements CursoDAO {
     // Insertar
     @Override
     public void insertar(Curso curso) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
+            asignarParametros(ps, curso);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo insertar el curso " + curso.getCodigo() + ".", e);
+        }
     }
 
     // Actualizar
@@ -80,5 +91,25 @@ public class CursoDAOMySQL implements CursoDAO {
         }
         curso.setId(rs.getInt("id"));
         return curso;
+    }
+
+    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
+    private void asignarParametros(PreparedStatement ps, Curso curso) throws SQLException {
+        ps.setString(2, curso.getCodigo());
+        ps.setInt(3, curso.getDuracionHoras());
+        ps.setInt(4, curso.getCupoMaximo());
+        if (curso instanceof CursoCertificado certificado) {
+            ps.setInt(1, TIPO_CERTIFICADO);
+            ps.setString(5, certificado.getEntidadCertificadora());
+            ps.setBoolean(6, certificado.isEvaluacionAlDia());
+            ps.setBoolean(7, certificado.tieneDiplomaEmitido());
+            ps.setNull(8, Types.INTEGER);
+        } else if (curso instanceof CursoLibre libre) {
+            ps.setInt(1, TIPO_LIBRE);
+            ps.setNull(5, Types.VARCHAR);
+            ps.setNull(6, Types.BOOLEAN);
+            ps.setNull(7, Types.BOOLEAN);
+            ps.setInt(8, libre.getInscritos());
+        }
     }
 }
