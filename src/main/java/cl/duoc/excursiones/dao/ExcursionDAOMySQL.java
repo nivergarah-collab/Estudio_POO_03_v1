@@ -28,6 +28,13 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
             "INSERT INTO excursion (id_tipo, codigo, participantes, distancia_km, desnivel_metros, "
             + "guia_bilingue, seguro_incluido, duracion_horas) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_UPDATE =
+            "UPDATE excursion SET id_tipo = ?, codigo = ?, participantes = ?, distancia_km = ?, "
+            + "desnivel_metros = ?, guia_bilingue = ?, seguro_incluido = ?, duracion_horas = ? "
+            + "WHERE id = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM excursion WHERE id = ?";
+
     // Obtener todas
     @Override
     public List<Excursion> obtenerTodos() throws PersistenciaException {
@@ -59,13 +66,34 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
     // Actualizar
     @Override
     public void actualizar(Excursion excursion) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_UPDATE)) {
+            asignarParametros(ps, excursion);
+            ps.setInt(9, excursion.getId());
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar la excursión " + excursion.getCodigo() + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo actualizar: no existe la excursión con id " + excursion.getId() + ".");
+        }
     }
 
     // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, id);
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar la excursión con id " + id + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo eliminar: no existe la excursión con id " + id + ".");
+        }
     }
 
     // Apoyo: fila -> objeto
