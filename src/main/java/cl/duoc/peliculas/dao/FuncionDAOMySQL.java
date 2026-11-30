@@ -28,6 +28,13 @@ public class FuncionDAOMySQL implements FuncionDAO {
             "INSERT INTO funcion (id_tipo, pelicula, duracion_min, entradas, sala, es_3d, "
             + "distribuidora, dias_en_cartelera, reembolsada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_UPDATE =
+            "UPDATE funcion SET id_tipo = ?, pelicula = ?, duracion_min = ?, entradas = ?, "
+            + "sala = ?, es_3d = ?, distribuidora = ?, dias_en_cartelera = ?, reembolsada = ? "
+            + "WHERE id = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM funcion WHERE id = ?";
+
     // Obtener todas
     @Override
     public List<Funcion> obtenerTodos() throws PersistenciaException {
@@ -59,13 +66,34 @@ public class FuncionDAOMySQL implements FuncionDAO {
     // Actualizar
     @Override
     public void actualizar(Funcion funcion) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_UPDATE)) {
+            asignarParametros(ps, funcion);
+            ps.setInt(10, funcion.getId());
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar la función " + funcion.getPelicula() + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo actualizar: no existe la función con id " + funcion.getId() + ".");
+        }
     }
 
     // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, id);
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar la función con id " + id + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo eliminar: no existe la función con id " + id + ".");
+        }
     }
 
     // Apoyo: fila -> objeto
