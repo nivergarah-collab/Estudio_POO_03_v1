@@ -1,6 +1,7 @@
 package cl.duoc.peliculas.controller;
 
 import cl.duoc.peliculas.dao.FuncionDAO;
+import cl.duoc.peliculas.dao.FuncionDAOMySQL;
 import cl.duoc.peliculas.dao.PersistenciaException;
 import cl.duoc.peliculas.model.Funcion;
 import cl.duoc.peliculas.model.FuncionPopular;
@@ -31,7 +32,7 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    private final FuncionDAO dao = null;
+    private final FuncionDAO dao = new FuncionDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
