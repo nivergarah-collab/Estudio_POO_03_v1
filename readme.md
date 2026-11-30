@@ -14,7 +14,18 @@ La rama `main` solo contiene este índice. **Cada ejercicio vive en sus propias 
   1. con comentarios detallados (qué hace cada parte y en qué orden se resolvió);
   2. con comentarios mínimos (solo secciones);
   3. sin comentarios.
-- `SIGLA_Paso0X_practice`: el ejercicio con los pasos anteriores al X ya resueltos, para empezar a practicar desde el paso X. Su primer commit es «inicio paso anterior Y» y el último es «inicio paso X».
+- `SIGLA_Paso0X_practice`: el ejercicio con los pasos anteriores al X ya resueltos, para empezar a practicar desde el paso X. Su primer commit es «inicio paso anterior Y» y el último es «inicio paso X»; entre ambos hay unos pocos commits que desarrollan el paso Y.
+
+## Fases de solución (iguales para todos los ejercicios)
+
+| Fase | Nombre | Archivos, en orden | Rama para practicarla |
+|---|---|---|---|
+| 0 | Punto de partida | (ninguno: crear la base de datos y ejecutar) | `_base` |
+| 1 | Configuración, conexión e integración | `pom.xml` → `ConexionBD` → `XxxDAOMySQL` (esqueleto) → `MainController` | `_base` / `_practice` |
+| 2 | Lectura e inserción | `XxxDAOMySQL` (`obtenerTodos`, `insertar`) | `SIGLA_Paso02_practice` |
+| 3 | Actualización y eliminación | `XxxDAOMySQL` (`actualizar`, `eliminar`) | `SIGLA_Paso03_practice` |
+
+Cada ejercicio tiene un **manual de solución** en `manuales/` (Markdown y PDF tamaño carta) que sigue estas fases.
 
 Reglas del juego:
 
@@ -28,21 +39,28 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 
 | Ejercicio | Sigla | Tema | Base | Práctica | Solución | Pasos |
 |---|---|---|---|---|---|---|
-| ej01 | EXC | Ruta Austral Excursiones: trekking y kayak (caso en pareja, con Git) | [`ej01-excursiones_base`](../../tree/ej01-excursiones_base) | [`ej01-excursiones_practice`](../../tree/ej01-excursiones_practice) | pendiente | pendiente |
-| ej02 | CAR | Red Vial: carreteras concesionadas y estatales (caso individual) | [`ej02-carreteras_base`](../../tree/ej02-carreteras_base) | [`ej02-carreteras_practice`](../../tree/ej02-carreteras_practice) | pendiente | pendiente |
+| ej01 | EXC | Ruta Austral Excursiones: trekking y kayak (caso en pareja, con Git) | [`ej01-excursiones_base`](../../tree/ej01-excursiones_base) | [`ej01-excursiones_practice`](../../tree/ej01-excursiones_practice) | [`ej01-excursiones_solucion`](../../tree/ej01-excursiones_solucion) | [`EXC_Paso02_practice`](../../tree/EXC_Paso02_practice) · [`EXC_Paso03_practice`](../../tree/EXC_Paso03_practice) |
+| ej02 | CAR | Red Vial: carreteras concesionadas y estatales (caso individual) | [`ej02-carreteras_base`](../../tree/ej02-carreteras_base) | [`ej02-carreteras_practice`](../../tree/ej02-carreteras_practice) | [`ej02-carreteras_solucion`](../../tree/ej02-carreteras_solucion) | pendiente |
 
 ## Requisitos para correr un ejercicio
 
 - JDK 21 y Maven (o un IDE con Maven, como IntelliJ o NetBeans).
 - MySQL 8. Ejecuta el script `scripts/<tema>_mysql.sql` del ejercicio (crea la base, las tablas y los tipos) y no lo modifiques.
-- Completa los datos de conexión en `conexion/ConexionBD.java`.
+- Completa los datos de conexión en `conexion/ConexionBD.java`. Las soluciones usan `jdbc:mysql://localhost:3306/<base>` con usuario `root` y clave `root`; cámbialos si tu MySQL usa otros.
 - Ejecuta la clase `Launcher` o `mvn javafx:run`.
+
+## Manuales
+
+| Ejercicio | Manual |
+|---|---|
+| ej01-excursiones | [Markdown](manuales/ej01-excursiones/MANUAL.md) · [PDF](manuales/ej01-excursiones/MANUAL.pdf) |
+| ej02-carreteras | pendiente |
 
 ## Estado actual
 
 Actualizado el 29-nov-2026.
 
-| Ejercicio | base | practice | solucion | Pasos |
-|---|---|---|---|---|
-| ej01-excursiones | lista | igual que la base (sin empezar) | pendiente | pendiente |
-| ej02-carreteras | lista | igual que la base (sin empezar) | pendiente | pendiente |
+| Ejercicio | base | practice | solucion | Pasos | Manual |
+|---|---|---|---|---|---|
+| ej01-excursiones | lista | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
+| ej02-carreteras | lista | igual que la base (sin empezar) | lista, probada con MySQL 8 | pendiente | pendiente |
