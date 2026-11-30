@@ -14,12 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CursoDAOMySQL implements CursoDAO {
-
-    // Tipos de la tabla tipo_curso
     private static final int TIPO_CERTIFICADO = 1;
     private static final int TIPO_LIBRE = 2;
 
-    // Sentencias SQL
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, codigo, duracion_horas, cupo_maximo, entidad_certificadora, "
             + "evaluacion_al_dia, diploma_emitido, inscritos FROM curso ORDER BY id";
@@ -35,7 +32,6 @@ public class CursoDAOMySQL implements CursoDAO {
 
     private static final String SQL_DELETE = "DELETE FROM curso WHERE id = ?";
 
-    // Obtener todos
     @Override
     public List<Curso> obtenerTodos() throws PersistenciaException {
         List<Curso> cursos = new ArrayList<>();
@@ -51,7 +47,6 @@ public class CursoDAOMySQL implements CursoDAO {
         return cursos;
     }
 
-    // Insertar
     @Override
     public void insertar(Curso curso) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
@@ -63,7 +58,6 @@ public class CursoDAOMySQL implements CursoDAO {
         }
     }
 
-    // Actualizar
     @Override
     public void actualizar(Curso curso) throws PersistenciaException {
         int filas;
@@ -80,7 +74,6 @@ public class CursoDAOMySQL implements CursoDAO {
         }
     }
 
-    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         int filas;
@@ -96,7 +89,6 @@ public class CursoDAOMySQL implements CursoDAO {
         }
     }
 
-    // Apoyo: fila -> objeto
     private Curso crearCurso(ResultSet rs) throws SQLException {
         Curso curso;
         if (rs.getInt("id_tipo") == TIPO_CERTIFICADO) {
@@ -121,7 +113,6 @@ public class CursoDAOMySQL implements CursoDAO {
         return curso;
     }
 
-    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
     private void asignarParametros(PreparedStatement ps, Curso curso) throws SQLException {
         ps.setString(2, curso.getCodigo());
         ps.setInt(3, curso.getDuracionHoras());
