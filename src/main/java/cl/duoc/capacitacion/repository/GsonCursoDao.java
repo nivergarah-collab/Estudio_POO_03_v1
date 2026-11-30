@@ -44,7 +44,7 @@ public class GsonCursoDao<T extends Curso> implements CursoDao<T> {
                 }
             }
             return validos;
-        }catch (IOException e){
+        }catch (IOException | JsonParseException e){
             throw new PersistenciaException(PersistenciaException.ALERTA_LECTURA,e);
         }
     }

@@ -49,7 +49,7 @@ public class MainController {
     @FXML private Label alertaLabel;
 
     private final CursoRepository repository = new CursoRepository();
-    private final ObservableList cursos = FXCollections.observableArrayList();
+    private final ObservableList<Curso> cursos = FXCollections.observableArrayList();
 
 
     @FXML public void initialize(){
@@ -132,7 +132,7 @@ public class MainController {
         try {
             return Integer.parseInt(campo.getText().trim());
         } catch (NumberFormatException e){
-            setAlertaLabelMensaje(ALERTA_NO_SELECCIONADO, "Campo: " + nombreCampo + " debe ser un numero entero");
+            setAlertaLabelMensaje(ALERTA_NO_VALIDO, "Campo: " + nombreCampo + " debe ser un numero entero");
             return null;
         }
     }
@@ -140,54 +140,63 @@ public class MainController {
 
     @FXML
     public void onRegistrar() {
+        String tipo = this.tipoChoice.getValue();
+        if (tipo == null || tipo.isEmpty()){
+            this.setAlertaLabelMensaje(ALERTA_NO_SELECCIONADO, "Debe seleccionar al menos un tipo de curso");
+            return;
+        }
+        Integer duracion = this.leerEnteros(duracionText, "duracion");
+        if(duracion == null){
+            return;
+        }
+        Integer cupo = this.leerEnteros(cupoText, "cupo");
+        if(cupo == null){
+            return;
+        }
+
         Curso curso;
         try {
-            String tipo = this.tipoChoice.getValue();
-            if (tipo == null || tipo.isEmpty()){
-                this.setAlertaLabelMensaje(ALERTA_NO_SELECCIONADO, "Debe seleccionar al menos un tipo de curso");
-                return;
-            }
             String codigo = this.codigoText.getText();
-            Integer duracion = this.leerEnteros(duracionText, "duracion");
-            if(duracion == null){
-                return;
-            }
-            Integer cupo = this.leerEnteros(cupoText, "cupo");
-            if(cupo == null){
-                return;
-            }
-
             switch (tipo){
                 case TIPO_CURSO_CERTIFICADO:
                     String entidad = this.entidadText.getText();
+                    if(entidad == null || entidad.isBlank()){
+                        this.setAlertaLabelMensaje(ALERTA_NO_VALIDO, "Campo: entidad certificadora no puede estar vacia");
+                        return;
+                    }
                     boolean evaluacion = this.evaluacionCheck.isSelected();
                     boolean diploma = this.diplomaCheck.isSelected();
-                    curso = new CursoCertificado(codigo, duracion, cupo, entidad, evaluacion);
+                    curso = new CursoCertificado(codigo, duracion, cupo, entidad.trim(), evaluacion);
                     if(diploma){
                         ((CursoCertificado) curso).emitirDiploma();
                     }
                     break;
                 case TIPO_CURSO_LIBRE:
                     Integer inscritos = this.leerEnteros(inscritosText, "inscritos");
-                    curso = new CursoLibre(codigo, duracion,cupo,inscritos);
+                    if(inscritos == null){
+                        return;
+                    }
+                    if(inscritos < 0){
+                        this.setAlertaLabelMensaje(ALERTA_NO_VALIDO, "Campo: inscritos no puede ser negativo");
+                        return;
+                    }
+                    curso = new CursoLibre(codigo, duracion, cupo, inscritos);
                     break;
                 default:
                     this.setAlertaLabelMensaje(ALERTA_NO_SELECCIONADO, "Probablemente tipo no seleccionado");
                     return;
             }
-
-            try {
-                this.repository.registrar(curso);
-                this.actualizarTableView();
-            }catch (PersistenciaException e){
-                this.setAlertaLabelMensaje(ALERTA_ESCRITURA, "No se pudo guardar el registro");
-                return;
-            }
-            this.setAlertaLabelMensaje(ALERTA_EXITO, "Curso: " + curso.getCodigo() + " registrado");
-            this.limpiarCampos();
+            this.repository.registrar(curso);
+            this.actualizarTableView();
         } catch (IllegalArgumentException e){
             this.setAlertaLabelMensaje(ALERTA_NO_VALIDO, e.getMessage());
+            return;
+        } catch (PersistenciaException e){
+            this.setAlertaLabelMensaje(ALERTA_ESCRITURA, "No se pudo guardar el registro");
+            return;
         }
+        this.setAlertaLabelMensaje(ALERTA_EXITO, "Curso: " + curso.getCodigo() + " registrado");
+        this.limpiarCampos();
     }
 
     @FXML
