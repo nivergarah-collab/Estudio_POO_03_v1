@@ -1,28 +1,84 @@
 package cl.duoc.capacitacion.dao;
 
+import cl.duoc.capacitacion.conexion.ConexionBD;
 import cl.duoc.capacitacion.model.Curso;
+import cl.duoc.capacitacion.model.CursoCertificado;
+import cl.duoc.capacitacion.model.CursoLibre;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class CursoDAOMySQL implements CursoDAO {
 
+    // Tipos de la tabla tipo_curso
+    private static final int TIPO_CERTIFICADO = 1;
+    private static final int TIPO_LIBRE = 2;
+
+    // Sentencias SQL
+    private static final String SQL_SELECT =
+            "SELECT id, id_tipo, codigo, duracion_horas, cupo_maximo, entidad_certificadora, "
+            + "evaluacion_al_dia, diploma_emitido, inscritos FROM curso ORDER BY id";
+
+    // Obtener todos
     @Override
     public List<Curso> obtenerTodos() throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        List<Curso> cursos = new ArrayList<>();
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_SELECT);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                cursos.add(crearCurso(rs));
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron obtener los cursos de la base de datos.", e);
+        }
+        return cursos;
     }
 
+    // Insertar
     @Override
     public void insertar(Curso curso) throws PersistenciaException {
         throw new PersistenciaException("Operación no implementada");
     }
 
+    // Actualizar
     @Override
     public void actualizar(Curso curso) throws PersistenciaException {
         throw new PersistenciaException("Operación no implementada");
     }
 
+    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         throw new PersistenciaException("Operación no implementada");
+    }
+
+    // Apoyo: fila -> objeto
+    private Curso crearCurso(ResultSet rs) throws SQLException {
+        Curso curso;
+        if (rs.getInt("id_tipo") == TIPO_CERTIFICADO) {
+            CursoCertificado certificado = new CursoCertificado(
+                    rs.getString("codigo"),
+                    rs.getInt("duracion_horas"),
+                    rs.getInt("cupo_maximo"),
+                    rs.getString("entidad_certificadora"),
+                    rs.getBoolean("evaluacion_al_dia"));
+            if (rs.getBoolean("diploma_emitido")) {
+                certificado.emitirDiploma();
+            }
+            curso = certificado;
+        } else {
+            curso = new CursoLibre(
+                    rs.getString("codigo"),
+                    rs.getInt("duracion_horas"),
+                    rs.getInt("cupo_maximo"),
+                    rs.getInt("inscritos"));
+        }
+        curso.setId(rs.getInt("id"));
+        return curso;
     }
 }
