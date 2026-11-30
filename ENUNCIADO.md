@@ -1,149 +1,160 @@
-# Enunciado · Cartelera Cine Horizonte
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 43%" />
+<col style="width: 39%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="3"><p><strong>Enunciado caso de prueba EA3 · Películas</strong></p>
+<p><strong>Programación Orientada a Objetos</strong></p></td>
+</tr>
+<tr class="even">
+<td><strong>Sigla</strong></td>
+<td><strong>Asignatura</strong></td>
+<td><strong>Experiencia de Aprendizaje</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>DSY1102</strong></td>
+<td>Programación Orientada a Objetos</td>
+<td>EA3: Integración de Aplicaciones de Escritorio con Base de Datos</td>
+</tr>
+<tr class="even">
+<td><strong>Tiempo</strong></td>
+<td><strong>Modalidad de Trabajo</strong></td>
+<td><strong>Indicadores de logro</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>80 minutos</strong></td>
+<td>Individual</td>
+<td>IL 3.1 al IL 3.5</td>
+</tr>
+</tbody>
+</table>
 
-## Condiciones del ejercicio
+|                                  |
+|----------------------------------|
+| **Condiciones de la evaluación** |
 
 **Del entorno y la entrega**
 
-- El ejercicio es de carácter individual.
-- El programa debe compilar y ejecutarse correctamente. Una solución que no compile no permite evidenciar ningún indicador de logro.
-- La entrega se realiza según las instrucciones de quien dicta el ejercicio.
+- La evaluación es individual: no se permite colaboración entre estudiantes, acceso a internet ni el uso de teléfonos, relojes inteligentes u otros dispositivos externos.
+
+- El programa debe compilar y ejecutarse; una solución que no compile no permite evidenciar ningún indicador de logro. Debe conectarse a la base de datos del laboratorio: sin conexión activa no es posible evidenciar los indicadores asociados al funcionamiento de la aplicación.
+
+- Entrega: comprime el proyecto completo en un único archivo ZIP con tu nombre completo, sin espacios ni tildes (ejemplo: Juan_Perez_Lopez.zip), y súbelo a la actividad habilitada en AVA antes de que finalicen los 80 minutos de desarrollo.
+
+- No se aceptan entregas por correo electrónico, USB ni ningún otro medio, ni fuera del horario establecido. La ausencia de entrega en AVA genera automáticamente la nota mínima.
 
 **De tu solución**
 
-- El código debe organizarse en clases separadas, respetando las convenciones de nomenclatura de Java: PascalCase para nombres de clase, camelCase para métodos y atributos.
-- Puedes crear métodos o clases auxiliares siempre que no contradigan los requerimientos del caso.
-- Para que la práctica sirva, resuélvelo sin ayuda de herramientas de inteligencia artificial ni de soluciones ya hechas.
+- El código debe organizarse en clases separadas, respetando las convenciones de Java: PascalCase para clases, camelCase para métodos y atributos.
 
----
+- Todas las sentencias SQL deben ser parametrizadas, con un marcador (?) para cada valor; no está permitido construirlas uniendo textos con los valores ingresados.
 
-## 1. Contexto del caso
+- No debes modificar las clases del modelo, FuncionDAO, PersistenciaException, Launcher, App ni la vista (main-view.fxml). Puedes crear métodos o clases auxiliares siempre que no contradigan los requerimientos del caso.
 
-El cine Cine Horizonte ya cuenta con el modelo de clases desarrollado en una etapa anterior: el sistema distingue funciones regulares y funciones populares, calcula el precio de la entrada según el tipo de función y permite marcar las funciones populares cuyas entradas ya fueron reembolsadas. Sin embargo, ese sistema solo funciona por consola y la información se pierde cada vez que el programa se cierra.
+- No se admite el uso de herramientas de inteligencia artificial ni de recursos digitales externos. Cualquier indicio de colaboración no autorizada, uso de IA o plagio implica la anulación inmediata de la evaluación con nota mínima de 1.0.
 
-La administración del cine ha solicitado transformarlo en una aplicación de escritorio con ventanas, que permita al personal de cartelera registrar y eliminar funciones, y que conserve la información en archivos para que esté disponible la próxima vez que se abra la aplicación.
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><blockquote>
+<p><strong>1. Contexto del caso</strong></p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
 
-### Proyecto base
+Un cine ya cuenta con una aplicación de escritorio de una sola ventana en la que su equipo de boletería registra, edita y elimina las funciones que programa, regulares y populares. La gerencia decidió guardar la información en una base de datos relacional, para centralizarla y protegerla con reglas de integridad. Tu tarea es construir el acceso a los datos y conectarlo a la aplicación.
 
-El proyecto base es un proyecto Maven con la configuración inicial, la clase de arranque y el modelo ya implementado y probado, correspondiente al diagrama siguiente. Tu trabajo consiste en construir sobre ese modelo la interfaz gráfica y el almacenamiento en archivos. No debes reescribir ni reemplazar las clases entregadas.
+El/la docente te entregará un proyecto Maven con la aplicación construida (diagrama siguiente), pero sin una implementación que almacene los datos:
 
-```mermaid
-classDiagram
-    class Funcion {
-        <<abstract>>
-        -String pelicula
-        -int duracionMin
-        -int entradas
-        +calcularPrecioEntrada()* int
-        +getTipo()* String
-    }
-    class Reembolsable {
-        <<interface>>
-        +estaReembolsada() boolean
-        +marcarReembolsada() void
-    }
-    class FuncionRegular {
-        -String sala
-        -boolean es3D
-    }
-    class FuncionPopular {
-        -String distribuidora
-        -int diasEnCartelera
-        -boolean reembolsada
-    }
-    Funcion <|-- FuncionRegular
-    Funcion <|-- FuncionPopular
-    Reembolsable <|.. FuncionPopular
-```
+<img src="./enunciado/image1.png" style="width:6in;height:2.18338in" />
 
-El modelo entregado ya aplica las siguientes reglas:
+- **Modelo:** Funcion, FuncionRegular, FuncionPopular y la interfaz Reembolsable, que implementa FuncionPopular; cada función tiene un id, que vale 0 mientras no ha sido almacenada. Calculan el precio de la entrada (Regular: \$6.500, +20% si la función es en 3D; Popular: \$4.800, −25% si la película lleva 30 días o más en cartelera) y rechazan con un mensaje los datos inválidos: película vacía, duración fuera de 60–240 minutos, entradas vendidas fuera de 1–300, sala o distribuidora vacía, o días en cartelera fuera de 0–365. El dato de la interfaz Reembolsable (entradas reembolsadas) no forma parte del constructor de FuncionPopular: una función nueva parte sin reembolso y se marca con el método marcarReembolsada().
 
-- Función regular: precio base de la entrada de $6.500. Si la función es en 3D, el precio se incrementa en un 20%.
-- Función popular: precio base de la entrada de $4.800. Si la película lleva 30 días o más en cartelera, el precio se reduce en un 25%.
+- **Acceso a datos y ventana:** FuncionDAO define cuatro operaciones (obtener todos, insertar, actualizar y eliminar); si una no puede completarse, lanza PersistenciaException y la ventana muestra su mensaje. La ventana (main-view.fxml) y MainController ya gestionan el formulario, la tabla y el área de mensajes, y acceden a los datos solo mediante FuncionDAO. ConexionBD tiene el método getConnection() y los datos de conexión sin completar. El archivo LEEME.txt describe las operaciones disponibles.
 
-Datos comunes: el nombre de la película no puede ser nulo ni vacío, la duración debe estar entre 60 y 240 minutos y las entradas vendidas deben estar entre 1 y 300. Si un dato no cumple, el modelo lo rechaza con un mensaje que explica el motivo.
+- **Scripts:** la carpeta scripts del proyecto incluye peliculas_mysql.sql y peliculas_oracle.sql. Crean las tablas y los datos iniciales que requiere la aplicación; ejecuta el que corresponda a tu motor y no lo modifiques.
 
-## 2. Estructura del proyecto
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><blockquote>
+<p><strong>2. Trabajo a realizar</strong></p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
 
-La solución debe separar responsabilidades según el patrón Modelo-Vista-Controlador, con una capa de acceso a datos basada en el patrón DAO/Repository. No hay una única forma de resolverlo: lo importante es que se cumplan los siguientes puntos.
+Aplica el patrón MVC con una capa de acceso a datos basada en el patrón DAO:
 
-- **Configuración del proyecto:** el proyecto base ya incluye las dependencias de JavaFX y la clase de arranque de la aplicación. Debes agregar al archivo `pom.xml` la dependencia de la librería Gson, necesaria para trabajar con archivos JSON, sin alterar lo que ya existe.
-- **Vista:** la ventana se declara en un archivo FXML (por ejemplo, diseñado con Scene Builder) y se carga desde la clase de arranque. No se acepta una interfaz construida solo por código.
-- **Vista y controlador:** el FXML indica su clase controladora, y cada componente que usa el controlador lleva `fx:id` en la vista y un atributo con el mismo nombre y tipo en el controlador, con la anotación `@FXML`.
-- **Paquetes:** las clases se separan en paquetes distintos para controlador, modelo y persistencia, y el FXML va en los recursos. El modelo y la persistencia no dependen del controlador ni de clases de JavaFX. Las clases nuevas no van en el paquete raíz ni dentro del paquete del modelo.
-- **Controlador:** valida las entradas y coordina la interfaz. Los cálculos y reglas del negocio (como el precio de la entrada) los entrega el modelo, y las operaciones con los datos se piden al Repository. No lee ni escribe archivos directamente.
-- **Persistencia (DAO/Repository):** una interfaz DAO con las operaciones de lectura y escritura; una implementación del DAO con Gson que maneje los archivos; y una clase Repository que mantenga las funciones en memoria, ofrezca las operaciones que usa el controlador y delegue en el DAO la lectura y escritura de archivos.
+- **Preparación:** ejecuta el script de tu motor y revisa sus tablas, columnas y relaciones. Agrega en el pom.xml, donde indica el comentario, la dependencia del conector JDBC de tu motor y recarga el proyecto Maven.
 
-## 3. Ventana de la aplicación
+- **Conexión:** completa en ConexionBD los datos de conexión de tu laboratorio (URL, usuario y contraseña) y comprueba que la conexión se abre. Ninguna otra clase debe contener esos datos.
 
-Al ejecutar la aplicación se abre una única ventana, desde la cual se realizan todas las acciones. La ventana debe contener:
+- **DAO:** crea una clase que implemente FuncionDAO sobre la base de datos: obtener todos (cada función como objeto de su tipo, regular o popular, con todos sus datos, incluido si sus entradas fueron reembolsadas, e identificador), insertar, actualizar (por identificador) y eliminar (por identificador), incluyendo los datos propios de cada tipo y respetando la integridad del esquema.
 
-- Un formulario de registro con los campos descritos más abajo y un botón Registrar.
-- Una tabla con las funciones registradas y las columnas Tipo, Película, Duración (min), Entradas y Precio entrada. El precio que se muestra es el que calcula el modelo para cada función.
-  La tabla usa como fuente de datos una única lista observable, que se mantiene durante toda la ejecución y se actualiza al iniciar y tras cada registro o eliminación (no se crea una lista nueva cada vez). Debe mostrar funciones regulares y populares sin duplicar ninguna.
-- Un botón Eliminar, que quita del registro la función seleccionada en la tabla. Si no hay una fila seleccionada, la aplicación informa que se debe seleccionar una función y no realiza ningún cambio.
-- Un área de mensajes dentro de la misma ventana, donde se informa el resultado de cada acción: registro exitoso, dato no válido, eliminación, falta de selección o error al leer o guardar los archivos. Cada mensaje identifica la función o la causa, y reemplaza al anterior. Los mensajes no se muestran por consola.
+- **En todas las operaciones:** las sentencias SQL son parametrizadas; la conexión y los demás recursos se cierran al terminar, incluso si ocurre un error; y si la base de datos falla, la operación lo informa mediante PersistenciaException, indicando qué operación no pudo completarse.
 
-**Campos del formulario**
+- **Integración:** en MainController, asigna tu implementación al atributo dao (marcado con el comentario EA3), sin modificar otra parte del controlador. La ventana y el controlador no deben contener SQL ni datos de conexión.
 
-- Un selector de tipo con las opciones Función regular y Función popular.
-- Datos comunes: película, duración (minutos) y entradas vendidas.
-- Datos de la función regular: sala y si es en 3D (sí/no).
-- Datos de la función popular: distribuidora, días en cartelera y si las entradas ya fueron reembolsadas (sí/no).
+- **Comportamiento esperado:** al iniciar, la tabla muestra lo almacenado (vacía y sin errores si no hay registros); registrar, editar o eliminar modifica la base de datos y la tabla lo refleja de inmediato; y si no hay conexión, el área de mensajes informa el problema y la aplicación no se detiene ni muestra errores por consola.
 
-Al cambiar el tipo en el selector, solo quedan habilitados los datos específicos del tipo elegido; los datos del otro tipo quedan deshabilitados y no se consideran al registrar.
-
-Al presionar Registrar, la aplicación valida los datos según la sección 4. Si son correctos, registra la función, la tabla la muestra de inmediato, el área de mensajes informa la confirmación (por ejemplo: “El Faro Dormido (Función regular) registrada correctamente.”) y el formulario queda vacío para un nuevo registro.
-
-## 4. Validaciones del formulario
-
-Antes de registrar, el formulario debe verificar los datos ingresados según las siguientes reglas:
-
-- Tipo: debe estar seleccionado.
-- Película: no puede estar vacía ni contener solo espacios.
-- Duración: número entero entre 60 y 240 minutos.
-- Entradas vendidas: número entero entre 1 y 300.
-- Sala (solo función regular): no puede estar vacía ni contener solo espacios.
-- Distribuidora (solo función popular): no puede estar vacía ni contener solo espacios.
-- Días en cartelera (solo función popular): número entero entre 0 y 365.
-
-Las reglas de película, duración y entradas son las mismas que ya aplica el modelo entregado. Si algún dato no es válido:
-
-- la función no se registra;
-- el área de mensajes indica qué campo es incorrecto y por qué;
-- los valores ya ingresados se mantienen para que puedan corregirse;
-- la aplicación no se detiene ni muestra errores por consola.
-
-## 5. Almacenamiento de la información
-
-La información de las funciones debe conservarse entre una ejecución y otra, en formato JSON, en la carpeta raíz del proyecto:
-
-- `funciones_regulares.json`: contiene las funciones regulares registradas.
-- `funciones_populares.json`: contiene las funciones populares registradas.
-
-El comportamiento esperado es el siguiente:
-
-- Al iniciar, la aplicación carga automáticamente la información de ambos archivos y la muestra en la tabla.
-- Si los archivos no existen (por ejemplo, la primera vez que se ejecuta), la aplicación inicia con la tabla vacía y sin mostrar errores.
-- Cada vez que se registra o se elimina una función, los archivos se actualizan automáticamente, sin que el usuario deba presionar un botón para guardar.
-- Lo que muestra la tabla y lo guardado en los archivos debe coincidir en todo momento.
-- Si no se puede leer o guardar un archivo, el área de mensajes lo informa en la misma ventana. Si falla un guardado, no se informa éxito y el cambio no se aplica, de modo que la tabla y los archivos siguen coincidiendo.
-
-## 6. Datos de prueba y resultado esperado
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><blockquote>
+<p><strong>3. Datos de prueba y resultado esperado</strong></p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
 
 Registra desde la aplicación las siguientes funciones:
 
-| Tipo | Película | Duración (min) | Entradas | Datos específicos | Precio entrada |
-|---|---|---|---|---|---|
-| Función regular | El Faro Dormido | 120 | 40 | Sala: Sala 1 \| 3D: sí | $7.800 |
-| Función regular | Ciudad de Cristal | 95 | 25 | Sala: Sala 3 \| 3D: no | $6.500 |
-| Función popular | Verano Eterno | 105 | 60 | Distribuidora: Andes Films \| Días en cartelera: 45 \| Entradas reembolsadas: sí | $3.600 |
-| Función popular | La Última Estación | 130 | 30 | Distribuidora: Pampa Cine \| Días en cartelera: 10 \| Entradas reembolsadas: no | $4.800 |
+|                 |                        |                    |              |                                                                  |                    |
+|-----------------|------------------------|--------------------|--------------|------------------------------------------------------------------|--------------------|
+| **Tipo**        | **Película**           | **Duración (min)** | **Entradas** | **Datos específicos**                                            | **Precio entrada** |
+| Función regular | El Faro Dormido        | 120                | 40           | Sala: Sala 1 \| 3D: sí                                           | \$7.800            |
+| Función regular | Ciudad de Cristal      | 95                 | 25           | Sala: Sala 3 \| 3D: no                                           | \$6.500            |
+| Función popular | Verano Eterno          | 105                | 60           | Distribuidora: Andes Films \| Días en cartelera: 45 \| Reembolsada: sí | \$3.600     |
+| Función popular | La Última Estación     | 130                | 30           | Distribuidora: Pampa Cine \| Días en cartelera: 10 \| Reembolsada: no  | \$4.800     |
 
-Luego de registrarlas, la ventana debe mostrar las cuatro funciones con sus precios. Si se presiona Eliminar sin seleccionar una fila, el aviso aparece en la misma ventana.
+Luego selecciona en la tabla la función La Última Estación, presiona Editar, cambia sus días en cartelera a 35 y marca que sus entradas fueron reembolsadas (Figura 1):
 
-Si un dato del formulario no es válido (por ejemplo, una duración `abc` o unas entradas `0`), el área de mensajes indica el campo con problemas y se mantienen los valores ingresados.
+<img src="./enunciado/image3.png" style="width:6in;height:3.18016in" />
 
-**Verificación de almacenamiento**
+*Figura 1. Edición de los datos de La Última Estación.*
 
-- Cierra la aplicación y vuelve a abrirla: la tabla debe mostrar las mismas cuatro funciones, y la función popular Verano Eterno debe seguir con las entradas reembolsadas (se comprueba en `funciones_populares.json`).
-- Elimina Ciudad de Cristal, cierra la aplicación y vuelve a abrirla: Ciudad de Cristal ya no debe aparecer.
+Al guardar, la tabla y el área de mensajes muestran el cambio: el precio de su entrada pasa a \$3.600 y la columna Reembolsada muestra Sí (Figura 2):
+
+<img src="./enunciado/image4.png" style="width:6in;height:3.18016in" />
+
+*Figura 2. La Última Estación actualizada.*
+
+**Verificación de almacenamiento:**
+
+- Cierra y reabre la aplicación: deben aparecer las mismas cuatro funciones, con los cambios realizados en La Última Estación; la columna Reembolsada muestra Sí para Verano Eterno y La Última Estación.
+
+- Elimina la función Ciudad de Cristal; al reabrir la aplicación, Ciudad de Cristal ya no aparece.
+
+- Inicia la aplicación sin conexión a la base de datos: el área de mensajes informa el problema y la aplicación no se detiene (Figura 3).
+
+- Revisa las tablas desde el cliente de tu motor: deben contener exactamente las funciones que muestra la aplicación, incluido el valor de reembolsada de cada función popular.
+
+<img src="./enunciado/image5.png" style="width:6in;height:3.18016in" />
+
+*Figura 3. Aviso por falta de conexión con la base de datos.*
+
+Las imágenes son referenciales: el estilo de la ventana y los identificadores (ID) pueden variar, siempre que los datos y los precios sean correctos.

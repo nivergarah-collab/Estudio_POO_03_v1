@@ -1,0 +1,86 @@
+CINE HORIZONTE - PROYECTO BASE EA3
+=================================================================
+
+Ejecución: clase cl.duoc.peliculas.Launcher (o mvn javafx:run).
+Mientras no asignes tu implementación de FuncionDAO, la ventana se abre
+y el área de mensajes indica que aún no hay una implementación asignada.
+
+
+ESTRUCTURA
+----------
+cl.duoc.peliculas
+  Launcher, App              Inicio de la aplicación (no modificar).
+  model/                     Funcion, FuncionRegular, FuncionPopular, Reembolsable (no modificar).
+  dao/                       FuncionDAO y PersistenciaException (no modificar).
+  conexion/ConexionBD        Datos de conexión: COMPLETAR.
+  controller/MainController  Controlador de la ventana: asignar el DAO
+                             (marca "EA3"); no modificar el resto.
+resources/cl/duoc/peliculas/view
+  main-view.fxml             Ventana principal (no modificar).
+pom.xml                      Agregar el conector JDBC (marca "EA3").
+scripts/                     peliculas_mysql.sql y peliculas_oracle.sql:
+                             ejecuta el de tu motor (no modificar).
+
+
+MODELO
+------
+Funcion (abstracta)
+  int getId() / void setId(int id)                      0 mientras no está almacenada.
+  String getPelicula() / setPelicula(String)            No nulo ni vacío.
+  int getDuracionMin() / setDuracionMin(int)            Entre 60 y 240 minutos.
+  int getEntradas() / setEntradas(int)                  Entre 1 y 300.
+  String getTipo()                                      "Función regular" o "Función popular".
+  int calcularPrecioEntrada()                           Precio de la entrada, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
+
+FuncionRegular extends Funcion
+  FuncionRegular(String pelicula, int duracionMin, int entradas,
+                 String sala, boolean es3D)
+  String getSala() / setSala(String)                    No nulo ni vacío.
+  boolean isEs3D() / setEs3D(boolean)
+  Precio de la entrada: base de $6.500; si la función es en 3D, se
+  incrementa en un 20%.
+
+FuncionPopular extends Funcion implements Reembolsable
+  FuncionPopular(String pelicula, int duracionMin, int entradas,
+                 String distribuidora, int diasEnCartelera)
+  String getDistribuidora() / setDistribuidora(String)  No nulo ni vacío.
+  int getDiasEnCartelera() / setDiasEnCartelera(int)    Entre 0 y 365.
+  boolean estaReembolsada()
+  void marcarReembolsada()
+  El dato entradas reembolsadas no está en el constructor: parte en false y se
+  registra con marcarReembolsada().
+  Precio de la entrada: base de $4.800; si la película lleva 30 días o más
+  en cartelera, se reduce en un 25%.
+
+Reembolsable (interfaz)
+  boolean estaReembolsada()
+  void marcarReembolsada()
+
+
+ACCESO A DATOS
+--------------
+FuncionDAO (interfaz)
+  List<Funcion> obtenerTodos()  Todas las funciones, cada una como FuncionRegular
+                                o FuncionPopular, con todos sus datos y su id.
+  void insertar(Funcion f)      Guarda una función nueva (el id lo genera la BD).
+  void actualizar(Funcion f)    Modifica la función con el mismo id.
+  void eliminar(int id)         Elimina la función con ese id.
+  Todas lanzan PersistenciaException si la operación no puede completarse.
+
+PersistenciaException(String mensaje)
+PersistenciaException(String mensaje, Throwable causa)
+  La ventana muestra getMessage() en el área de mensajes.
+
+ConexionBD
+  static Connection getConnection() throws SQLException
+  Entrega una conexión abierta con los datos URL, USUARIO y CLAVE.
+  Quien la utiliza debe cerrarla.
+
+
+BASE DE DATOS
+-------------
+tipo_funcion  (id_tipo, descripcion)         1 = Función regular, 2 = Función popular
+funcion       (id, id_tipo, pelicula, duracion_min, entradas,
+               sala, es_3d,                                                <- solo Función regular
+               distribuidora, dias_en_cartelera, reembolsada)              <- solo Función popular

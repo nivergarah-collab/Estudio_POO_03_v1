@@ -1,26 +1,22 @@
 package cl.duoc.peliculas.model;
 
 /**
- * Función popular. Sus entradas pueden reembolsarse. Precio base de la
- * entrada de $4.800; si la película lleva 30 días o más en cartelera, el
- * precio baja un 25 %.
+ * Función popular: sus entradas pueden reembolsarse.
+ * <p>
+ * Precio de la entrada: base de $4.800; si la película lleva 30 días o más en cartelera, se reduce en un 25%.
+ * El dato entradas reembolsadas no se indica en el constructor: una función nueva parte sin reembolso y
+ * se registra con marcarReembolsada().
  */
 public class FuncionPopular extends Funcion implements Reembolsable {
 
     public static final String TIPO = "Función popular";
-    public static final int PRECIO_BASE = 4_800;
-    public static final int DESCUENTO_LARGA_CARTELERA = 25;
-    public static final int DIAS_LARGA_CARTELERA = 30;
-    public static final int DIAS_MINIMOS = 0;
-    public static final int DIAS_MAXIMOS = 365;
+    private static final int PRECIO_BASE = 4800;
+    private static final int DESCUENTO = 25;
+    private static final int DIAS_LARGA_CARTELERA = 30;
 
     private String distribuidora;
     private int diasEnCartelera;
     private boolean reembolsada;
-
-    /** Constructor sin parámetros, requerido para reconstruir objetos. */
-    public FuncionPopular() {
-    }
 
     public FuncionPopular(String pelicula, int duracionMin, int entradas, String distribuidora, int diasEnCartelera) {
         super(pelicula, duracionMin, entradas);
@@ -35,7 +31,7 @@ public class FuncionPopular extends Funcion implements Reembolsable {
 
     public void setDistribuidora(String distribuidora) {
         if (distribuidora == null || distribuidora.isBlank()) {
-            throw new IllegalArgumentException("El nombre de la distribuidora no puede estar vacío.");
+            throw new IllegalArgumentException("La distribuidora no puede estar vacía.");
         }
         this.distribuidora = distribuidora.trim();
     }
@@ -45,9 +41,8 @@ public class FuncionPopular extends Funcion implements Reembolsable {
     }
 
     public void setDiasEnCartelera(int diasEnCartelera) {
-        if (diasEnCartelera < DIAS_MINIMOS || diasEnCartelera > DIAS_MAXIMOS) {
-            throw new IllegalArgumentException("Los días en cartelera deben estar entre " + DIAS_MINIMOS
-                    + " y " + DIAS_MAXIMOS + ".");
+        if (diasEnCartelera < 0 || diasEnCartelera > 365) {
+            throw new IllegalArgumentException("Los días en cartelera deben estar entre 0 y 365.");
         }
         this.diasEnCartelera = diasEnCartelera;
     }
@@ -63,15 +58,15 @@ public class FuncionPopular extends Funcion implements Reembolsable {
     }
 
     @Override
-    public int calcularPrecioEntrada() {
-        if (diasEnCartelera >= DIAS_LARGA_CARTELERA) {
-            return PRECIO_BASE - PRECIO_BASE * DESCUENTO_LARGA_CARTELERA / 100;
-        }
-        return PRECIO_BASE;
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override
-    public String getTipo() {
-        return TIPO;
+    public int calcularPrecioEntrada() {
+        if (diasEnCartelera >= DIAS_LARGA_CARTELERA) {
+            return PRECIO_BASE - PRECIO_BASE * DESCUENTO / 100;
+        }
+        return PRECIO_BASE;
     }
 }

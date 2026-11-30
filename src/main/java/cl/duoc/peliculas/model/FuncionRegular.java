@@ -1,21 +1,18 @@
 package cl.duoc.peliculas.model;
 
 /**
- * Función regular. Precio base de la entrada de $6.500; si la función es en
- * 3D, el precio sube un 20 %.
+ * Función regular.
+ * <p>
+ * Precio de la entrada: base de $6.500; si la función es en 3D, se incrementa en un 20%.
  */
 public class FuncionRegular extends Funcion {
 
     public static final String TIPO = "Función regular";
-    public static final int PRECIO_BASE = 6_500;
-    public static final int RECARGO_3D = 20;
+    private static final int PRECIO_BASE = 6500;
+    private static final int RECARGO_3D = 20;
 
     private String sala;
     private boolean es3D;
-
-    /** Constructor sin parámetros, requerido para reconstruir objetos. */
-    public FuncionRegular() {
-    }
 
     public FuncionRegular(String pelicula, int duracionMin, int entradas, String sala, boolean es3D) {
         super(pelicula, duracionMin, entradas);
@@ -29,7 +26,7 @@ public class FuncionRegular extends Funcion {
 
     public void setSala(String sala) {
         if (sala == null || sala.isBlank()) {
-            throw new IllegalArgumentException("El nombre de la sala no puede estar vacío.");
+            throw new IllegalArgumentException("La sala no puede estar vacía.");
         }
         this.sala = sala.trim();
     }
@@ -43,15 +40,15 @@ public class FuncionRegular extends Funcion {
     }
 
     @Override
+    public String getTipo() {
+        return TIPO;
+    }
+
+    @Override
     public int calcularPrecioEntrada() {
         if (es3D) {
             return PRECIO_BASE + PRECIO_BASE * RECARGO_3D / 100;
         }
         return PRECIO_BASE;
-    }
-
-    @Override
-    public String getTipo() {
-        return TIPO;
     }
 }

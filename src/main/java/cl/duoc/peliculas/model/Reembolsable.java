@@ -1,21 +1,14 @@
 package cl.duoc.peliculas.model;
 
 /**
- * Contrato que cumplen las funciones cuyas entradas pueden reembolsarse
- * (por ejemplo, cuando la función se suspende).
- * El estado no tiene setter: se cambia con marcarReembolsada().
+ * Contrato de las funciones cuyas entradas pueden reembolsarse.
+ * El estado no tiene método set: se registra con marcarReembolsada().
  */
 public interface Reembolsable {
 
-    /**
-     * Indica si las entradas de la función ya fueron reembolsadas.
-     *
-     * @return true si el reembolso ya se realizó
-     */
+    /** @return true si las entradas ya fueron reembolsadas. */
     boolean estaReembolsada();
 
-    /**
-     * Registra que las entradas de la función ya fueron reembolsadas.
-     */
+    /** Registra que las entradas fueron reembolsadas. */
     void marcarReembolsada();
 }

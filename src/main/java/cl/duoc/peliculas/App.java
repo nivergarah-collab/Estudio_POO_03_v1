@@ -26,7 +26,7 @@ public class App extends Application {
             throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
         }
         Parent root = FXMLLoader.load(vista);
-        stage.setTitle("Cartelera Cine Horizonte");
+        stage.setTitle("Cine Horizonte");
         stage.setScene(new Scene(root));
         stage.show();
     }

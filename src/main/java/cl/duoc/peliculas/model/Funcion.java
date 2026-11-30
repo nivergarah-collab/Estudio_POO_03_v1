@@ -1,26 +1,18 @@
 package cl.duoc.peliculas.model;
 
 /**
- * Función de cine. Clase abstracta: se registra siempre como función regular
- * o como función popular.
- *
- * Reglas comunes: película no vacía, duración entre 60 y 240 minutos y
- * entradas vendidas entre 1 y 300.
+ * Datos comunes de todas las funciones de la cartelera del cine.
+ * <p>
+ * El identificador (id) vale 0 mientras la función no ha sido almacenada.
+ * Los métodos set rechazan los datos inválidos con una IllegalArgumentException
+ * cuyo mensaje explica el motivo.
  */
 public abstract class Funcion {
 
-    public static final int DURACION_MINIMA = 60;
-    public static final int DURACION_MAXIMA = 240;
-    public static final int ENTRADAS_MINIMAS = 1;
-    public static final int ENTRADAS_MAXIMAS = 300;
-
+    private int id;
     private String pelicula;
     private int duracionMin;
     private int entradas;
-
-    /** Constructor sin parámetros, requerido para reconstruir objetos. */
-    protected Funcion() {
-    }
 
     protected Funcion(String pelicula, int duracionMin, int entradas) {
         setPelicula(pelicula);
@@ -28,12 +20,28 @@ public abstract class Funcion {
         setEntradas(entradas);
     }
 
+    /** @return identificador (0 si aún no ha sido almacenado). */
+    public int getId() {
+        return id;
+    }
+
+    /** @param id identificador asignado al almacenar (no negativo). */
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
+        }
+        this.id = id;
+    }
+
     public String getPelicula() {
         return pelicula;
     }
 
     public void setPelicula(String pelicula) {
-        this.pelicula = validarPelicula(pelicula);
+        if (pelicula == null || pelicula.isBlank()) {
+            throw new IllegalArgumentException("El nombre de la película no puede estar vacío.");
+        }
+        this.pelicula = pelicula.trim();
     }
 
     public int getDuracionMin() {
@@ -41,7 +49,10 @@ public abstract class Funcion {
     }
 
     public void setDuracionMin(int duracionMin) {
-        this.duracionMin = validarDuracion(duracionMin);
+        if (duracionMin < 60 || duracionMin > 240) {
+            throw new IllegalArgumentException("La duración debe estar entre 60 y 240 minutos.");
+        }
+        this.duracionMin = duracionMin;
     }
 
     public int getEntradas() {
@@ -49,46 +60,15 @@ public abstract class Funcion {
     }
 
     public void setEntradas(int entradas) {
-        this.entradas = validarEntradas(entradas);
+        if (entradas < 1 || entradas > 300) {
+            throw new IllegalArgumentException("Las entradas vendidas deben estar entre 1 y 300.");
+        }
+        this.entradas = entradas;
     }
 
-    /** Precio de una entrada, en pesos, según las reglas de cada tipo de función. */
-    public abstract int calcularPrecioEntrada();
-
-    /** "Función regular" o "Función popular": se muestra en la tabla sin preguntar por la clase concreta. */
+    /** @return tipo: "Función regular" o "Función popular". */
     public abstract String getTipo();
 
-    protected static String validarPelicula(String pelicula) {
-        if (pelicula == null || pelicula.isBlank()) {
-            throw new IllegalArgumentException("El nombre de la película no puede estar vacío.");
-        }
-        return pelicula.trim();
-    }
-
-    protected static int validarDuracion(int duracionMin) {
-        if (duracionMin < DURACION_MINIMA || duracionMin > DURACION_MAXIMA) {
-            throw new IllegalArgumentException("La duración debe estar entre " + DURACION_MINIMA + " y "
-                    + DURACION_MAXIMA + " minutos.");
-        }
-        return duracionMin;
-    }
-
-    protected static int validarEntradas(int entradas) {
-        if (entradas < ENTRADAS_MINIMAS || entradas > ENTRADAS_MAXIMAS) {
-            throw new IllegalArgumentException("Las entradas vendidas deben estar entre " + ENTRADAS_MINIMAS
-                    + " y " + ENTRADAS_MAXIMAS + ".");
-        }
-        return entradas;
-    }
-
-    /** Formato de pesos chilenos: $6.500. */
-    public static String pesos(int monto) {
-        return String.format("$%,d", monto).replace(',', '.');
-    }
-
-    @Override
-    public String toString() {
-        return getTipo() + " | " + pelicula + " | " + duracionMin + " min | " + entradas + " entradas | "
-                + pesos(calcularPrecioEntrada());
-    }
+    /** @return precio de la entrada, en pesos. */
+    public abstract int calcularPrecioEntrada();
 }

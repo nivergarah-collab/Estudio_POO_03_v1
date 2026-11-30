@@ -1,14 +1,19 @@
-# Maven / compilados
+# Compilación de Maven
 target/
-*.class
-*.jar
-dependency-reduced-pom.xml
 
-# IntelliJ
+# Archivos de los IDE
 .idea/
 *.iml
-out/
+.vscode/
+nbproject/
+.settings/
+.classpath
+.project
 
-# Datos que genera la aplicacion al ejecutarla
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Datos generados al ejecutar (EP2)
 /funciones_regulares.json
 /funciones_populares.json
