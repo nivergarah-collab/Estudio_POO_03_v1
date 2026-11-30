@@ -52,8 +52,8 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 
 ## Carpeta docs/ (solo en main)
 
-- `docs/manuales/`: un manual de solución por ejercicio (Markdown, PDF e imágenes). Se versiona.
-- `docs/enunciados/`: los enunciados originales (Word para los existentes, PDF para los nuevos). **Está en `.gitignore`**: se guarda solo en el equipo local. La transcripción de cada enunciado vive en la raíz de su rama (`ENUNCIADO.md`).
+- `docs/manuales/`: un manual de solución por ejercicio (Markdown, PDF e imágenes).
+- `docs/enunciados/`: los enunciados originales (Word para los existentes, PDF para los nuevos). Se versiona. La transcripción de cada enunciado vive en la raíz de su rama (`ENUNCIADO.md`).
 
 Las ramas de los ejercicios no contienen `docs/`.
 
@@ -62,6 +62,12 @@ Las ramas de los ejercicios no contienen `docs/`.
 | ej01-excursiones | [Markdown](docs/manuales/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales/ej01-excursiones/MANUAL.pdf) |
 | ej02-carreteras | pendiente |
 | ej03-capacitacion | [Markdown](docs/manuales/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales/ej03-capacitacion/MANUAL.pdf) |
+
+| Ejercicio | Enunciado original |
+|---|---|
+| ej01-excursiones | [Word](docs/enunciados/DSY1102_EA3_Caso_Prueba_Pareja_Excursiones_Enunciado.docx) |
+| ej02-carreteras | [Word](docs/enunciados/DSY1102_EA3_Caso_Prueba_RedVial_Enunciado.docx) |
+| ej03-capacitacion | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Capacitacion_Enunciado.pdf) |
 
 ## Estado actual
 
