@@ -32,8 +32,6 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    // [Fase 1] Se asigna la implementación MySQL. El resto del controlador
-    // no cambia: solo conoce la interfaz CursoDAO.
     private final CursoDAO dao = new CursoDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
