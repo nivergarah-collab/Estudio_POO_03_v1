@@ -1,6 +1,7 @@
 package cl.duoc.capacitacion.controller;
 
 import cl.duoc.capacitacion.dao.CursoDAO;
+import cl.duoc.capacitacion.dao.CursoDAOMySQL;
 import cl.duoc.capacitacion.dao.PersistenciaException;
 import cl.duoc.capacitacion.model.ConDiploma;
 import cl.duoc.capacitacion.model.Curso;
@@ -31,7 +32,7 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    private final CursoDAO dao = null;
+    private final CursoDAO dao = new CursoDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
