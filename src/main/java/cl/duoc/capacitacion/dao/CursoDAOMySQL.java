@@ -28,6 +28,13 @@ public class CursoDAOMySQL implements CursoDAO {
             "INSERT INTO curso (id_tipo, codigo, duracion_horas, cupo_maximo, entidad_certificadora, "
             + "evaluacion_al_dia, diploma_emitido, inscritos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_UPDATE =
+            "UPDATE curso SET id_tipo = ?, codigo = ?, duracion_horas = ?, cupo_maximo = ?, "
+            + "entidad_certificadora = ?, evaluacion_al_dia = ?, diploma_emitido = ?, inscritos = ? "
+            + "WHERE id = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM curso WHERE id = ?";
+
     // Obtener todos
     @Override
     public List<Curso> obtenerTodos() throws PersistenciaException {
@@ -59,13 +66,34 @@ public class CursoDAOMySQL implements CursoDAO {
     // Actualizar
     @Override
     public void actualizar(Curso curso) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_UPDATE)) {
+            asignarParametros(ps, curso);
+            ps.setInt(9, curso.getId());
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar el curso " + curso.getCodigo() + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo actualizar: no existe el curso con id " + curso.getId() + ".");
+        }
     }
 
     // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, id);
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar el curso con id " + id + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo eliminar: no existe el curso con id " + id + ".");
+        }
     }
 
     // Apoyo: fila -> objeto
