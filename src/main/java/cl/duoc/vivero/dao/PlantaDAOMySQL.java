@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +23,10 @@ public class PlantaDAOMySQL implements PlantaDAO {
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, nombre, altura_cm, cantidad, volumen_maceta_litros, especie, "
             + "resistente_heladas, lista_para_despacho FROM planta ORDER BY id";
+
+    private static final String SQL_INSERT =
+            "INSERT INTO planta (id_tipo, nombre, altura_cm, cantidad, volumen_maceta_litros, "
+            + "especie, resistente_heladas, lista_para_despacho) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     // Obtener todas
     @Override
@@ -42,7 +47,13 @@ public class PlantaDAOMySQL implements PlantaDAO {
     // Insertar
     @Override
     public void insertar(Planta planta) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
+            asignarParametros(ps, planta);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo insertar la planta " + planta.getNombre() + ".", e);
+        }
     }
 
     // Actualizar
@@ -80,5 +91,25 @@ public class PlantaDAOMySQL implements PlantaDAO {
         }
         planta.setId(rs.getInt("id"));
         return planta;
+    }
+
+    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
+    private void asignarParametros(PreparedStatement ps, Planta planta) throws SQLException {
+        ps.setString(2, planta.getNombre());
+        ps.setInt(3, planta.getAlturaCm());
+        ps.setInt(4, planta.getCantidad());
+        if (planta instanceof PlantaInterior interior) {
+            ps.setInt(1, TIPO_INTERIOR);
+            ps.setDouble(5, interior.getVolumenMacetaLitros());
+            ps.setNull(6, Types.VARCHAR);
+            ps.setNull(7, Types.BOOLEAN);
+            ps.setNull(8, Types.BOOLEAN);
+        } else if (planta instanceof PlantaExterior exterior) {
+            ps.setInt(1, TIPO_EXTERIOR);
+            ps.setNull(5, Types.DECIMAL);
+            ps.setString(6, exterior.getEspecie());
+            ps.setBoolean(7, exterior.isResistenteHeladas());
+            ps.setBoolean(8, exterior.estaListaParaDespacho());
+        }
     }
 }
