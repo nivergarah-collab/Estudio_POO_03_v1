@@ -17,9 +17,9 @@ public class ConexionBD {
     //     MySQL  -> jdbc:mysql://<servidor>:<puerto>/<base_de_datos>
     //     Oracle -> jdbc:oracle:thin:@<servidor>:<puerto>/<servicio>
     // =====================================================================
-    private static final String URL = "";
-    private static final String USUARIO = "";
-    private static final String CLAVE = "";
+    private static final String URL = "jdbc:mysql://localhost:3306/capacitacion";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "root";
 
     private ConexionBD() {
     }
@@ -30,5 +30,14 @@ public class ConexionBD {
      */
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
+    }
+
+    // Prueba de conexión
+    public static void main(String[] args) {
+        try (Connection conexion = getConnection()) {
+            System.out.println("Conexión OK: " + conexion.getMetaData().getURL());
+        } catch (SQLException e) {
+            System.out.println("Error de conexión: " + e.getMessage());
+        }
     }
 }
