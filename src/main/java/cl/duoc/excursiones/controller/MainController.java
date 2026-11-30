@@ -26,11 +26,6 @@ import java.util.Locale;
  */
 public class MainController {
 
-    // =====================================================================
-    // EA3: asigna aquí tu implementación de ExcursionDAO
-    //      (por ejemplo: = new MiImplementacionDAO();).
-    //      No es necesario modificar ninguna otra parte de esta clase.
-    // =====================================================================
     private final ExcursionDAO dao = new ExcursionDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");

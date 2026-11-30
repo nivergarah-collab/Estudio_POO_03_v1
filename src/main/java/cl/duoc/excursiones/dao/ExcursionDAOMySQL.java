@@ -14,12 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ExcursionDAOMySQL implements ExcursionDAO {
-
-    // Tipos de la tabla tipo_excursion
     private static final int TIPO_TREKKING = 1;
     private static final int TIPO_KAYAK = 2;
 
-    // Sentencias SQL
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, codigo, participantes, distancia_km, desnivel_metros, "
             + "guia_bilingue, seguro_incluido, duracion_horas FROM excursion ORDER BY id";
@@ -35,7 +32,6 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
 
     private static final String SQL_DELETE = "DELETE FROM excursion WHERE id = ?";
 
-    // Obtener todas
     @Override
     public List<Excursion> obtenerTodos() throws PersistenciaException {
         List<Excursion> excursiones = new ArrayList<>();
@@ -51,7 +47,6 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
         return excursiones;
     }
 
-    // Insertar
     @Override
     public void insertar(Excursion excursion) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
@@ -63,7 +58,6 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
         }
     }
 
-    // Actualizar
     @Override
     public void actualizar(Excursion excursion) throws PersistenciaException {
         int filas;
@@ -80,7 +74,6 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
         }
     }
 
-    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         int filas;
@@ -96,7 +89,6 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
         }
     }
 
-    // Apoyo: fila -> objeto
     private Excursion crearExcursion(ResultSet rs) throws SQLException {
         Excursion excursion;
         if (rs.getInt("id_tipo") == TIPO_TREKKING) {
@@ -118,7 +110,6 @@ public class ExcursionDAOMySQL implements ExcursionDAO {
         return excursion;
     }
 
-    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
     private void asignarParametros(PreparedStatement ps, Excursion excursion) throws SQLException {
         ps.setString(2, excursion.getCodigo());
         ps.setInt(3, excursion.getParticipantes());
