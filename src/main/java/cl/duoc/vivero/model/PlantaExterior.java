@@ -1,21 +1,21 @@
 package cl.duoc.vivero.model;
 
 /**
- * Planta de exterior. Participa en el despacho a domicilio.
- * Precio unitario base de $5.500; si resiste las heladas, el precio sube un 20 %.
+ * Planta de exterior: participa en el despacho a domicilio.
+ * <p>
+ * Precio unitario base de $5.500; si resiste las heladas, se incrementa en un 20%.
+ * El dato lista para despacho no se indica en el constructor: una planta nueva parte sin estar lista y
+ * se registra con marcarListaParaDespacho().
  */
 public class PlantaExterior extends Planta implements Despachable {
 
-    public static final int PRECIO_BASE = 5_500;
-    public static final int RECARGO_HELADAS = 20;
+    public static final String TIPO = "Exterior";
+    private static final int PRECIO_BASE = 5500;
+    private static final int RECARGO = 20;
 
     private String especie;
     private boolean resistenteHeladas;
     private boolean listaParaDespacho;
-
-    /** Constructor sin parámetros, requerido para reconstruir objetos. */
-    public PlantaExterior() {
-    }
 
     public PlantaExterior(String nombre, int alturaCm, int cantidad, String especie, boolean resistenteHeladas) {
         super(nombre, alturaCm, cantidad);
@@ -29,7 +29,10 @@ public class PlantaExterior extends Planta implements Despachable {
     }
 
     public void setEspecie(String especie) {
-        this.especie = especie;
+        if (especie == null || especie.isBlank()) {
+            throw new IllegalArgumentException("La especie no puede estar vacía.");
+        }
+        this.especie = especie.trim();
     }
 
     public boolean isResistenteHeladas() {
@@ -51,15 +54,15 @@ public class PlantaExterior extends Planta implements Despachable {
     }
 
     @Override
-    public int calcularPrecio() {
-        if (resistenteHeladas) {
-            return PRECIO_BASE + PRECIO_BASE * RECARGO_HELADAS / 100;
-        }
-        return PRECIO_BASE;
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override
-    public String getTipo() {
-        return "Exterior";
+    public int calcularPrecio() {
+        if (resistenteHeladas) {
+            return PRECIO_BASE + PRECIO_BASE * RECARGO / 100;
+        }
+        return PRECIO_BASE;
     }
 }

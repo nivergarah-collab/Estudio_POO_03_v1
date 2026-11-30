@@ -1,68 +1,86 @@
-PROYECTO BASE - EVALUACIÓN PARCIAL 2 (SIMULACRO)
-Vivero Hojas del Sur - DSY1102 Programación Orientada a Objetos
-======================================================================
+VIVERO HOJAS DEL SUR - PROYECTO BASE EA3
+=================================================================
 
-CONTENIDO
----------
-pom.xml                                   Proyecto Maven configurado para Java 21, con las
-                                          dependencias de JavaFX ya incluidas.
-src/main/java/cl/duoc/vivero/
-    Launcher.java                         Punto de entrada: ejecuta esta clase para iniciar la aplicación.
-    App.java                              Aplicación JavaFX: carga la vista principal y abre la ventana.
-src/main/java/cl/duoc/vivero/model/       Modelo del sistema (ya implementado y probado):
-    Despachable.java
-    Planta.java
-    PlantaInterior.java
-    PlantaExterior.java
-src/main/resources/cl/duoc/vivero/view/   Carpeta para las vistas FXML.
+Ejecución: clase cl.duoc.vivero.Launcher (o mvn javafx:run).
+Mientras no asignes tu implementación de PlantaDAO, la ventana se abre
+y el área de mensajes indica que aún no hay una implementación asignada.
 
-CÓMO ABRIR EL PROYECTO EN INTELLIJ IDEA
----------------------------------------
-1. Descomprime este archivo en una carpeta de trabajo.
-2. En IntelliJ IDEA: File > Open... y selecciona la carpeta del proyecto.
-3. Si IntelliJ lo pregunta, elige "Trust Project" y abre el proyecto como proyecto Maven.
-4. Verifica que el JDK del proyecto sea 21 (File > Project Structure > Project).
 
-CÓMO EJECUTAR LA APLICACIÓN
----------------------------
-- Ejecuta la clase Launcher (botón Run junto al método main).
-- La clase App carga la vista principal desde:
-      src/main/resources/cl/duoc/vivero/view/main-view.fxml
-  Debes crear ese archivo con Scene Builder. Mientras no exista, la aplicación
-  se detiene con el mensaje "No se encontró la vista principal".
-
-LO QUE DEBES AGREGAR AL pom.xml
--------------------------------
-- La dependencia de la librería Gson, en el lugar indicado por el comentario.
-  Luego recarga el proyecto Maven (ícono "Load Maven Changes" o
-  clic derecho en pom.xml > Maven > Reload Project).
-
-IMPORTANTE
+ESTRUCTURA
 ----------
-- No modifiques la lógica de las clases del modelo.
-- Puedes agregar tus propios paquetes, clases y recursos al proyecto.
+cl.duoc.vivero
+  Launcher, App              Inicio de la aplicación (no modificar).
+  model/                     Planta, PlantaInterior, PlantaExterior, Despachable (no modificar).
+  dao/                       PlantaDAO y PersistenciaException (no modificar).
+  conexion/ConexionBD        Datos de conexión: COMPLETAR.
+  controller/MainController  Controlador de la ventana: asignar el DAO
+                             (marca "EA3"); no modificar el resto.
+resources/cl/duoc/vivero/view
+  main-view.fxml             Ventana principal (no modificar).
+pom.xml                      Agregar el conector JDBC (marca "EA3").
+scripts/                     vivero_mysql.sql y vivero_oracle.sql:
+                             ejecuta el de tu motor (no modificar).
 
-OPERACIONES DISPONIBLES EN EL MODELO
-------------------------------------
-Planta (clase abstracta)
-    getNombre()   / setNombre(String)
-    getAlturaCm() / setAlturaCm(int)
-    getCantidad() / setCantidad(int)
-    calcularPrecio()   precio unitario según el tipo de planta
-    getTipo()          "Interior" o "Exterior"
-    toString()         tipo, nombre, altura, cantidad y precio
-    Los métodos set rechazan datos inválidos con un mensaje que explica el motivo:
-        nombre:   no puede ser nulo ni vacío
-        altura:   entre 1 y 300 cm
-        cantidad: entre 1 y 500 unidades
 
-PlantaInterior (extiende Planta)
-    PlantaInterior(nombre, alturaCm, cantidad, volumenMacetaLitros)
-    getVolumenMacetaLitros() / setVolumenMacetaLitros(double)
+MODELO
+------
+Planta (abstracta)
+  int getId() / void setId(int id)                      0 mientras no está almacenada.
+  String getNombre() / setNombre(String)                No nulo ni vacío.
+  int getAlturaCm() / setAlturaCm(int)                  Entre 1 y 300 cm.
+  int getCantidad() / setCantidad(int)                  Entre 1 y 500 unidades.
+  String getTipo()                                      "Interior" o "Exterior".
+  int calcularPrecio()                                  Precio unitario, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
 
-PlantaExterior (extiende Planta, implementa Despachable)
-    PlantaExterior(nombre, alturaCm, cantidad, especie, resistenteHeladas)
-    getEspecie()          / setEspecie(String)
-    isResistenteHeladas() / setResistenteHeladas(boolean)
-    estaListaParaDespacho()
-    marcarListaParaDespacho()
+PlantaInterior extends Planta
+  PlantaInterior(String nombre, int alturaCm, int cantidad,
+                 double volumenMacetaLitros)
+  double getVolumenMacetaLitros() / setVolumenMacetaLitros(double)
+                                                        Mayor que cero.
+  Precio unitario base de $8.000; si el volumen de la maceta supera los 5
+  litros, se incrementa en un 25%.
+
+PlantaExterior extends Planta implements Despachable
+  PlantaExterior(String nombre, int alturaCm, int cantidad, String especie,
+                 boolean resistenteHeladas)
+  String getEspecie() / setEspecie(String)              No nulo ni vacío.
+  boolean isResistenteHeladas() / setResistenteHeladas(boolean)
+  boolean estaListaParaDespacho()
+  void marcarListaParaDespacho()
+  El dato lista para despacho no está en el constructor: parte en false y se
+  registra con marcarListaParaDespacho().
+  Precio unitario base de $5.500; si resiste las heladas, se incrementa en
+  un 20%.
+
+Despachable (interfaz)
+  boolean estaListaParaDespacho()
+  void marcarListaParaDespacho()
+
+
+ACCESO A DATOS
+--------------
+PlantaDAO (interfaz)
+  List<Planta> obtenerTodos()   Todas las plantas, cada una como PlantaInterior
+                                o PlantaExterior, con todos sus datos y su id.
+  void insertar(Planta p)       Guarda una planta nueva (el id lo genera la BD).
+  void actualizar(Planta p)     Modifica la planta con el mismo id.
+  void eliminar(int id)         Elimina la planta con ese id.
+  Todas lanzan PersistenciaException si la operación no puede completarse.
+
+PersistenciaException(String mensaje)
+PersistenciaException(String mensaje, Throwable causa)
+  La ventana muestra getMessage() en el área de mensajes.
+
+ConexionBD
+  static Connection getConnection() throws SQLException
+  Entrega una conexión abierta con los datos URL, USUARIO y CLAVE.
+  Quien la utiliza debe cerrarla.
+
+
+BASE DE DATOS
+-------------
+tipo_planta   (id_tipo, descripcion)         1 = Interior, 2 = Exterior
+planta        (id, id_tipo, nombre, altura_cm, cantidad,
+               volumen_maceta_litros,                                      <- solo Interior
+               especie, resistente_heladas, lista_para_despacho)           <- solo Exterior

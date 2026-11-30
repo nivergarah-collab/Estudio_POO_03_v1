@@ -1,150 +1,160 @@
-# Enunciado evaluación parcial 2 (simulacro)
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 43%" />
+<col style="width: 39%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="3"><p><strong>Enunciado caso de prueba EA3 · Vivero</strong></p>
+<p><strong>Programación Orientada a Objetos</strong></p></td>
+</tr>
+<tr class="even">
+<td><strong>Sigla</strong></td>
+<td><strong>Asignatura</strong></td>
+<td><strong>Experiencia de Aprendizaje</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>DSY1102</strong></td>
+<td>Programación Orientada a Objetos</td>
+<td>EA3: Integración de Aplicaciones de Escritorio con Base de Datos</td>
+</tr>
+<tr class="even">
+<td><strong>Tiempo</strong></td>
+<td><strong>Modalidad de Trabajo</strong></td>
+<td><strong>Indicadores de logro</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>80 minutos</strong></td>
+<td>Individual</td>
+<td>IL 3.1 al IL 3.5</td>
+</tr>
+</tbody>
+</table>
 
-| Sigla | Asignatura | Experiencia de Aprendizaje |
-|---|---|---|
-| DSY1102 | Programación Orientada a Objetos | EA2: Desarrollo de Interfaces Gráficas con Persistencia en Archivo |
-
-| Tiempo | Modalidad de Trabajo | Indicadores de logro |
-|---|---|---|
-| 3 bloques | Individual | IL 2.1 al IL 2.8 |
-
-## Condiciones de la evaluación
+|                                  |
+|----------------------------------|
+| **Condiciones de la evaluación** |
 
 **Del entorno y la entrega**
 
-- La evaluación es de carácter individual. No está permitida ninguna forma de colaboración entre estudiantes.
-- No se permite el acceso a internet ni el uso de teléfonos, relojes inteligentes ni ningún otro dispositivo externo.
-- El programa debe compilar y ejecutarse correctamente. Una solución que no compile no permite evidenciar ningún indicador de logro.
-- El proyecto debe entregarse comprimido en formato ZIP, con tu nombre completo como nombre del archivo, antes de que finalice la sesión.
+- La evaluación es individual: no se permite colaboración entre estudiantes, acceso a internet ni el uso de teléfonos, relojes inteligentes u otros dispositivos externos.
+
+- El programa debe compilar y ejecutarse; una solución que no compile no permite evidenciar ningún indicador de logro. Debe conectarse a la base de datos del laboratorio: sin conexión activa no es posible evidenciar los indicadores asociados al funcionamiento de la aplicación.
+
+- Entrega: comprime el proyecto completo en un único archivo ZIP con tu nombre completo, sin espacios ni tildes (ejemplo: Juan_Perez_Lopez.zip), y súbelo a la actividad habilitada en AVA antes de que finalicen los 80 minutos de desarrollo.
+
+- No se aceptan entregas por correo electrónico, USB ni ningún otro medio, ni fuera del horario establecido. La ausencia de entrega en AVA genera automáticamente la nota mínima.
 
 **De tu solución**
 
-- El código debe organizarse en clases separadas, respetando las convenciones de nomenclatura de Java: PascalCase para nombres de clase, camelCase para métodos y atributos.
-- Puedes crear métodos o clases auxiliares siempre que no contradigan los requerimientos del caso.
-- No se admite el uso de herramientas de inteligencia artificial ni de recursos digitales externos.
+- El código debe organizarse en clases separadas, respetando las convenciones de Java: PascalCase para clases, camelCase para métodos y atributos.
 
----
+- Todas las sentencias SQL deben ser parametrizadas, con un marcador (?) para cada valor; no está permitido construirlas uniendo textos con los valores ingresados.
 
-## 1. Contexto del caso
+- No debes modificar las clases del modelo, PlantaDAO, PersistenciaException, Launcher, App ni la vista (main-view.fxml). Puedes crear métodos o clases auxiliares siempre que no contradigan los requerimientos del caso.
 
-El Vivero Hojas del Sur ya cuenta con el modelo de clases desarrollado en la evaluación anterior: el sistema distingue plantas de interior y de exterior, calcula el precio unitario de cada planta según su tipo y permite marcar las plantas de exterior como listas para despacho. Sin embargo, ese sistema solo funciona por consola y la información se pierde cada vez que el programa se cierra.
+- No se admite el uso de herramientas de inteligencia artificial ni de recursos digitales externos. Cualquier indicio de colaboración no autorizada, uso de IA o plagio implica la anulación inmediata de la evaluación con nota mínima de 1.0.
 
-La administración del vivero ha solicitado transformarlo en una aplicación de escritorio con ventanas, que permita al personal de ventas registrar y eliminar plantas, y que conserve la información en archivos para que esté disponible la próxima vez que se abra la aplicación.
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><blockquote>
+<p><strong>1. Contexto del caso</strong></p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
 
-### Proyecto base
+Un vivero ya cuenta con una aplicación de escritorio de una sola ventana en la que su equipo de ventas registra, edita y elimina las plantas que ofrece, de interior y de exterior. La gerencia decidió guardar la información en una base de datos relacional, para centralizarla y protegerla con reglas de integridad. Tu tarea es construir el acceso a los datos y conectarlo a la aplicación.
 
-Al inicio de la evaluación, el/la docente te entregará un proyecto Maven con la configuración inicial, la clase de arranque y el modelo ya implementado y probado, correspondiente al diagrama siguiente. Tu trabajo consiste en construir sobre ese modelo la interfaz gráfica y el almacenamiento en archivos. No debes reescribir ni reemplazar las clases entregadas.
+El/la docente te entregará un proyecto Maven con la aplicación construida (diagrama siguiente), pero sin una implementación que almacene los datos:
 
-```mermaid
-classDiagram
-    class Planta {
-        <<abstract>>
-        -String nombre
-        -int alturaCm
-        -int cantidad
-        +calcularPrecio()* int
-        +getTipo()* String
-    }
-    class Despachable {
-        <<interface>>
-        +estaListaParaDespacho() boolean
-        +marcarListaParaDespacho() void
-    }
-    class PlantaInterior {
-        -double volumenMacetaLitros
-    }
-    class PlantaExterior {
-        -String especie
-        -boolean resistenteHeladas
-        -boolean listaParaDespacho
-    }
-    Planta <|-- PlantaInterior
-    Planta <|-- PlantaExterior
-    Despachable <|.. PlantaExterior
-```
+<img src="./enunciado/image1.png" style="width:6in;height:2.05700in" />
 
-El modelo entregado ya aplica las siguientes reglas:
+- **Modelo:** Planta, PlantaInterior, PlantaExterior y la interfaz Despachable, que implementa PlantaExterior; cada planta tiene un id, que vale 0 mientras no ha sido almacenada. Calculan el precio unitario de la planta (Interior: \$8.000, +25% si la maceta supera los 5 litros; Exterior: \$5.500, +20% si resiste heladas) y rechazan con un mensaje los datos inválidos: nombre vacío, altura fuera de 1–300 cm, cantidad fuera de 1–500 unidades, volumen de maceta no mayor que cero o especie vacía. El dato de la interfaz Despachable (lista para despacho) no forma parte del constructor de PlantaExterior: una planta nueva parte sin estar lista para despacho y se marca con el método marcarListaParaDespacho().
 
-- Planta de interior: precio unitario base de $8.000. Si el volumen de la maceta supera los 5 litros, el precio se incrementa en un 25%.
-- Planta de exterior: precio unitario base de $5.500. Si resiste las heladas, el precio se incrementa en un 20%.
+- **Acceso a datos y ventana:** PlantaDAO define cuatro operaciones (obtener todos, insertar, actualizar y eliminar); si una no puede completarse, lanza PersistenciaException y la ventana muestra su mensaje. La ventana (main-view.fxml) y MainController ya gestionan el formulario, la tabla y el área de mensajes, y acceden a los datos solo mediante PlantaDAO. ConexionBD tiene el método getConnection() y los datos de conexión sin completar. El archivo LEEME.txt describe las operaciones disponibles.
 
-Datos comunes: el nombre no puede ser nulo ni vacío, la altura debe estar entre 1 y 300 cm y la cantidad en stock debe estar entre 1 y 500 unidades. Si un dato no cumple, el modelo lo rechaza con un mensaje que explica el motivo.
+- **Scripts:** la carpeta scripts del proyecto incluye vivero_mysql.sql y vivero_oracle.sql. Crean las tablas y los datos iniciales que requiere la aplicación; ejecuta el que corresponda a tu motor y no lo modifiques.
 
-## 2. Estructura del proyecto
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><blockquote>
+<p><strong>2. Trabajo a realizar</strong></p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
 
-La solución debe separar responsabilidades según el patrón Modelo-Vista-Controlador, con una capa de acceso a datos basada en el patrón DAO/Repository. El proyecto debe contener, como mínimo:
+Aplica el patrón MVC con una capa de acceso a datos basada en el patrón DAO:
 
-- Configuración del proyecto: el proyecto base ya incluye las dependencias de JavaFX y la clase de arranque de la aplicación. Debes agregar al archivo `pom.xml` la dependencia de la librería Gson disponible en el laboratorio, necesaria para trabajar con archivos JSON.
-- Distribución de paquetes y responsabilidades acorde al patrón de diseño.
+- **Preparación:** ejecuta el script de tu motor y revisa sus tablas, columnas y relaciones. Agrega en el pom.xml, donde indica el comentario, la dependencia del conector JDBC de tu motor y recarga el proyecto Maven.
 
-## 3. Ventana de la aplicación
+- **Conexión:** completa en ConexionBD los datos de conexión de tu laboratorio (URL, usuario y contraseña) y comprueba que la conexión se abre. Ninguna otra clase debe contener esos datos.
 
-Al ejecutar la aplicación se abre una única ventana, desde la cual se realizan todas las acciones. La ventana debe contener:
+- **DAO:** crea una clase que implemente PlantaDAO sobre la base de datos: obtener todos (cada planta como objeto de su tipo, interior o exterior, con todos sus datos, incluido si está lista para despacho, e identificador), insertar, actualizar (por identificador) y eliminar (por identificador), incluyendo los datos propios de cada tipo y respetando la integridad del esquema.
 
-- Un formulario de registro con los campos descritos más abajo y un botón Registrar.
-- Una tabla con las plantas registradas y las columnas Tipo, Nombre, Altura (cm), Cantidad y Precio unitario. El precio que se muestra es el que calcula el modelo para cada planta.
-- Un botón Eliminar, que quita del registro la planta seleccionada en la tabla. Si no hay una fila seleccionada, la aplicación informa que se debe seleccionar una planta y no realiza ningún cambio.
-- Un área de mensajes dentro de la misma ventana, donde se informa el resultado de cada acción: registro exitoso, dato no válido, eliminación, falta de selección o error al leer o guardar los archivos. Cada mensaje reemplaza al anterior. Los mensajes no se muestran por consola.
+- **En todas las operaciones:** las sentencias SQL son parametrizadas; la conexión y los demás recursos se cierran al terminar, incluso si ocurre un error; y si la base de datos falla, la operación lo informa mediante PersistenciaException, indicando qué operación no pudo completarse.
 
-**Campos del formulario**
+- **Integración:** en MainController, asigna tu implementación al atributo dao (marcado con el comentario EA3), sin modificar otra parte del controlador. La ventana y el controlador no deben contener SQL ni datos de conexión.
 
-- Un selector de tipo con las opciones Interior y Exterior.
-- Datos comunes: nombre, altura y cantidad.
-- Dato de la planta de interior: volumen de la maceta en litros.
-- Datos de la planta de exterior: especie, si resiste las heladas (sí/no) y si está lista para despacho (sí/no).
+- **Comportamiento esperado:** al iniciar, la tabla muestra lo almacenado (vacía y sin errores si no hay registros); registrar, editar o eliminar modifica la base de datos y la tabla lo refleja de inmediato; y si no hay conexión, el área de mensajes informa el problema y la aplicación no se detiene ni muestra errores por consola.
 
-Al cambiar el tipo en el selector, solo quedan habilitados los datos específicos del tipo elegido; los datos del otro tipo quedan deshabilitados y no se consideran al registrar.
-
-Al presionar Registrar, la aplicación valida los datos según la sección 4. Si son correctos, registra la planta, la tabla la muestra de inmediato, el área de mensajes informa la confirmación (por ejemplo: “Menta (Interior) registrada correctamente.”) y el formulario queda vacío para un nuevo registro.
-
-## 4. Validaciones del formulario
-
-Antes de registrar, el formulario debe verificar los datos ingresados según las siguientes reglas:
-
-- Tipo: debe estar seleccionado.
-- Nombre: no puede estar vacío ni contener solo espacios.
-- Altura: número entero entre 1 y 300.
-- Cantidad: número entero entre 1 y 500.
-- Volumen de la maceta (solo interior): número mayor que cero; acepta decimales.
-- Especie (solo exterior): no puede estar vacía ni contener solo espacios.
-
-Las reglas de nombre, altura y cantidad son las mismas que ya aplica el modelo entregado. Si algún dato no es válido:
-
-- la planta no se registra;
-- el área de mensajes indica qué campo es incorrecto y por qué;
-- los valores ya ingresados se mantienen para que puedan corregirse;
-- la aplicación no se detiene ni muestra errores por consola.
-
-## 5. Almacenamiento de la información
-
-La información de las plantas debe conservarse entre una ejecución y otra, en formato JSON, en la carpeta raíz del proyecto:
-
-- `interiores.json`: contiene las plantas de interior registradas.
-- `exteriores.json`: contiene las plantas de exterior registradas.
-
-El comportamiento esperado es el siguiente:
-
-- Al iniciar, la aplicación carga automáticamente la información de ambos archivos y la muestra en la tabla.
-- Si los archivos no existen (por ejemplo, la primera vez que se ejecuta), la aplicación inicia con la tabla vacía y sin mostrar errores.
-- Cada vez que se registra o se elimina una planta, los archivos se actualizan automáticamente, sin que el usuario deba presionar un botón para guardar.
-- Lo que muestra la tabla y lo guardado en los archivos debe coincidir en todo momento.
-
-## 6. Datos de prueba y resultado esperado
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><blockquote>
+<p><strong>3. Datos de prueba y resultado esperado</strong></p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
 
 Registra desde la aplicación las siguientes plantas:
 
-| Tipo | Nombre | Altura (cm) | Cantidad | Datos específicos | Precio unitario |
-|---|---|---|---|---|---|
-| Interior | Menta | 20 | 15 | Maceta: 0,8 L | $8.000 |
-| Interior | Helecho | 40 | 12 | Maceta: 6,5 L | $10.000 |
-| Exterior | Menta | 35 | 20 | Especie: Mentha spicata \| Heladas: sí \| Despacho: sí | $6.600 |
-| Exterior | Rosal | 90 | 8 | Especie: Rosa x hybrida \| Heladas: no \| Despacho: no | $5.500 |
+|                 |             |                 |              |                                                                       |                     |
+|-----------------|-------------|-----------------|--------------|-----------------------------------------------------------------------|---------------------|
+| **Tipo**        | **Nombre**  | **Altura (cm)** | **Cantidad** | **Datos específicos**                                                 | **Precio unitario** |
+| Interior        | Menta       | 20              | 15           | Volumen de maceta: 0,8 L                                              | \$8.000             |
+| Interior        | Helecho     | 40              | 12           | Volumen de maceta: 6,5 L                                              | \$10.000            |
+| Exterior        | Menta       | 35              | 20           | Especie: Mentha spicata \| Resiste heladas: sí \| Lista para despacho: sí | \$6.600        |
+| Exterior        | Rosal       | 90              | 8            | Especie: Rosa x hybrida \| Resiste heladas: no \| Lista para despacho: no | \$5.500        |
 
-Luego de registrarlas, la ventana debe mostrar las cuatro plantas con sus precios. Si se presiona Eliminar sin seleccionar una fila, el aviso aparece en la misma ventana.
+Luego selecciona en la tabla la planta Menta de interior, presiona Editar y cambia el volumen de su maceta a 6,0 litros (Figura 1):
 
-Si un dato del formulario no es válido (por ejemplo, una altura `abc` o una cantidad `0`), el área de mensajes indica el campo con problemas y se mantienen los valores ingresados.
+<img src="./enunciado/image3.png" style="width:6in;height:3.18016in" />
 
-**Verificación de almacenamiento**
+*Figura 1. Edición de los datos de la planta Menta de interior.*
 
-- Cierra la aplicación y vuelve a abrirla: la tabla debe mostrar las mismas cuatro plantas, y la Menta de exterior debe seguir lista para despacho.
-- Elimina a Rosal, cierra la aplicación y vuelve a abrirla: Rosal ya no debe aparecer.
+Al guardar, la tabla y el área de mensajes muestran el cambio: su precio unitario pasa a \$10.000 (Figura 2):
+
+<img src="./enunciado/image4.png" style="width:6in;height:3.18016in" />
+
+*Figura 2. Menta de interior actualizada.*
+
+**Verificación de almacenamiento:**
+
+- Cierra y reabre la aplicación: deben aparecer las mismas cuatro plantas, con el cambio realizado en Menta de interior; la columna Despacho muestra Sí para Menta de exterior y No para Rosal.
+
+- Elimina la planta Helecho; al reabrir la aplicación, Helecho ya no aparece.
+
+- Inicia la aplicación sin conexión a la base de datos: el área de mensajes informa el problema y la aplicación no se detiene (Figura 3).
+
+- Revisa las tablas desde el cliente de tu motor: deben contener exactamente las plantas que muestra la aplicación, incluido el valor de lista para despacho de cada planta de exterior.
+
+<img src="./enunciado/image5.png" style="width:6in;height:3.18016in" />
+
+*Figura 3. Aviso por falta de conexión con la base de datos.*
+
+Las imágenes son referenciales: el estilo de la ventana y los identificadores (ID) pueden variar, siempre que los datos y los precios sean correctos.
