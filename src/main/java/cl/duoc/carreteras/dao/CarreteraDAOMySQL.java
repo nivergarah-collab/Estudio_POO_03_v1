@@ -14,12 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CarreteraDAOMySQL implements CarreteraDAO {
-
-    // Tipos de la tabla tipo_carretera
     private static final int TIPO_CONCESIONADA = 1;
     private static final int TIPO_ESTATAL = 2;
 
-    // Sentencias SQL
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, codigo, numero_pistas, longitud_km, tarifa_peaje, "
             + "iluminada, tag_habilitado, altitud_maxima FROM carretera ORDER BY id";
@@ -35,7 +32,6 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
 
     private static final String SQL_DELETE = "DELETE FROM carretera WHERE id = ?";
 
-    // Obtener todas
     @Override
     public List<Carretera> obtenerTodos() throws PersistenciaException {
         List<Carretera> carreteras = new ArrayList<>();
@@ -51,7 +47,6 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
         return carreteras;
     }
 
-    // Insertar
     @Override
     public void insertar(Carretera carretera) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
@@ -63,7 +58,6 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
         }
     }
 
-    // Actualizar
     @Override
     public void actualizar(Carretera carretera) throws PersistenciaException {
         int filas;
@@ -80,7 +74,6 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
         }
     }
 
-    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         int filas;
@@ -96,7 +89,6 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
         }
     }
 
-    // Apoyo: fila -> objeto
     private Carretera crearCarretera(ResultSet rs) throws SQLException {
         Carretera carretera;
         if (rs.getInt("id_tipo") == TIPO_CONCESIONADA) {
@@ -119,7 +111,6 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
         return carretera;
     }
 
-    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
     private void asignarParametros(PreparedStatement ps, Carretera carretera) throws SQLException {
         ps.setString(2, carretera.getCodigo());
         ps.setInt(3, carretera.getNumeroPistas());
