@@ -6,9 +6,9 @@ Material de estudio personal creado con apoyo de IA. **No es material oficial** 
 
 ## Cómo está organizado
 
-La rama `main` solo contiene este índice. **Cada ejercicio vive en sus propias ramas**, que no comparten historia con `main`. Cada rama es un proyecto Maven completo en la raíz del repositorio (Java 21, JavaFX 21). Los nombres siguen el patrón `ejNN-tema_tipo`.
+La rama `main` contiene este índice y la carpeta `docs/` (ver más abajo). **Cada ejercicio vive en sus propias ramas**, que no comparten historia con `main`. Cada rama es un proyecto Maven completo en la raíz del repositorio (Java 21, JavaFX 21). Los nombres siguen el patrón `ejNN-tema_tipo`.
 
-- `ejNN-tema_base`: el punto de partida oficial (paso 0). Es el proyecto que entrega el docente, sin cambios, más el enunciado (`ENUNCIADO.md` y el `.docx` original en `enunciado/`) y un `.gitignore`.
+- `ejNN-tema_base`: el punto de partida oficial (paso 0). Es el proyecto que entrega el docente, sin cambios, más el enunciado transcrito (`ENUNCIADO.md`, con sus figuras en `enunciado/`) y un `.gitignore`.
 - `ejNN-tema_practice`: una copia de la base donde se sube el avance propio, para no tocar la base.
 - `ejNN-tema_solucion`: la solución completa según el enunciado. Lleva un commit por fase y termina con tres commits que dejan el mismo código con distinto nivel de comentarios:
   1. con comentarios detallados (qué hace cada parte y en qué orden se resolvió);
@@ -25,7 +25,7 @@ La rama `main` solo contiene este índice. **Cada ejercicio vive en sus propias 
 | 2 | Lectura e inserción | `XxxDAOMySQL` (`obtenerTodos`, `insertar`) | `SIGLA_Paso02_practice` |
 | 3 | Actualización y eliminación | `XxxDAOMySQL` (`actualizar`, `eliminar`) | `SIGLA_Paso03_practice` |
 
-Cada ejercicio tiene un **manual de solución** en `manuales/` (Markdown y PDF tamaño carta) que sigue estas fases.
+Cada ejercicio tiene un **manual de solución** en `docs/manuales/` (Markdown y PDF tamaño carta) que sigue estas fases.
 
 Reglas del juego:
 
@@ -41,6 +41,7 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 |---|---|---|---|---|---|---|
 | ej01 | EXC | Ruta Austral Excursiones: trekking y kayak (caso en pareja, con Git) | [`ej01-excursiones_base`](../../tree/ej01-excursiones_base) | [`ej01-excursiones_practice`](../../tree/ej01-excursiones_practice) | [`ej01-excursiones_solucion`](../../tree/ej01-excursiones_solucion) | [`EXC_Paso02_practice`](../../tree/EXC_Paso02_practice) · [`EXC_Paso03_practice`](../../tree/EXC_Paso03_practice) |
 | ej02 | CAR | Red Vial: carreteras concesionadas y estatales (caso individual) | [`ej02-carreteras_base`](../../tree/ej02-carreteras_base) | [`ej02-carreteras_practice`](../../tree/ej02-carreteras_practice) | [`ej02-carreteras_solucion`](../../tree/ej02-carreteras_solucion) | pendiente |
+| ej03 | CAP | Empresa de Capacitación: cursos certificados y libres (caso individual, creado a partir de la prueba EP2) | [`ej03-capacitacion_base`](../../tree/ej03-capacitacion_base) | [`ej03-capacitacion_practice`](../../tree/ej03-capacitacion_practice) | [`ej03-capacitacion_solucion`](../../tree/ej03-capacitacion_solucion) | [`CAP_Paso02_practice`](../../tree/CAP_Paso02_practice) · [`CAP_Paso03_practice`](../../tree/CAP_Paso03_practice) |
 
 ## Requisitos para correr un ejercicio
 
@@ -49,12 +50,18 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 - Completa los datos de conexión en `conexion/ConexionBD.java`. Las soluciones usan `jdbc:mysql://localhost:3306/<base>` con usuario `root` y clave `root`; cámbialos si tu MySQL usa otros.
 - Ejecuta la clase `Launcher` o `mvn javafx:run`.
 
-## Manuales
+## Carpeta docs/ (solo en main)
+
+- `docs/manuales/`: un manual de solución por ejercicio (Markdown, PDF e imágenes). Se versiona.
+- `docs/enunciados/`: los enunciados originales (Word para los existentes, PDF para los nuevos). **Está en `.gitignore`**: se guarda solo en el equipo local. La transcripción de cada enunciado vive en la raíz de su rama (`ENUNCIADO.md`).
+
+Las ramas de los ejercicios no contienen `docs/`.
 
 | Ejercicio | Manual |
 |---|---|
-| ej01-excursiones | [Markdown](manuales/ej01-excursiones/MANUAL.md) · [PDF](manuales/ej01-excursiones/MANUAL.pdf) |
+| ej01-excursiones | [Markdown](docs/manuales/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales/ej01-excursiones/MANUAL.pdf) |
 | ej02-carreteras | pendiente |
+| ej03-capacitacion | [Markdown](docs/manuales/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales/ej03-capacitacion/MANUAL.pdf) |
 
 ## Estado actual
 
@@ -64,3 +71,4 @@ Actualizado el 29-nov-2026.
 |---|---|---|---|---|---|
 | ej01-excursiones | lista | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
 | ej02-carreteras | lista | igual que la base (sin empezar) | lista, probada con MySQL 8 | pendiente | pendiente |
+| ej03-capacitacion | lista (incluye la entrega EP2 original y su corrección) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
