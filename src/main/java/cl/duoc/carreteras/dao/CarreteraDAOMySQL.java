@@ -28,6 +28,13 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
             "INSERT INTO carretera (id_tipo, codigo, numero_pistas, longitud_km, tarifa_peaje, "
             + "iluminada, tag_habilitado, altitud_maxima) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_UPDATE =
+            "UPDATE carretera SET id_tipo = ?, codigo = ?, numero_pistas = ?, longitud_km = ?, "
+            + "tarifa_peaje = ?, iluminada = ?, tag_habilitado = ?, altitud_maxima = ? "
+            + "WHERE id = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM carretera WHERE id = ?";
+
     // Obtener todas
     @Override
     public List<Carretera> obtenerTodos() throws PersistenciaException {
@@ -59,13 +66,34 @@ public class CarreteraDAOMySQL implements CarreteraDAO {
     // Actualizar
     @Override
     public void actualizar(Carretera carretera) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_UPDATE)) {
+            asignarParametros(ps, carretera);
+            ps.setInt(9, carretera.getId());
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar la carretera " + carretera.getCodigo() + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo actualizar: no existe la carretera con id " + carretera.getId() + ".");
+        }
     }
 
     // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, id);
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar la carretera con id " + id + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo eliminar: no existe la carretera con id " + id + ".");
+        }
     }
 
     // Apoyo: fila -> objeto
