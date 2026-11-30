@@ -42,6 +42,8 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 | ej01 | EXC | Ruta Austral Excursiones: trekking y kayak (caso en pareja, con Git) | [`ej01-excursiones_base`](../../tree/ej01-excursiones_base) | [`ej01-excursiones_practice`](../../tree/ej01-excursiones_practice) | [`ej01-excursiones_solucion`](../../tree/ej01-excursiones_solucion) | [`ej01-EXC_Paso02`](../../tree/ej01-EXC_Paso02) · [`ej01-EXC_Paso03`](../../tree/ej01-EXC_Paso03) |
 | ej02 | CAR | Red Vial: carreteras concesionadas y estatales (caso individual) | [`ej02-carreteras_base`](../../tree/ej02-carreteras_base) | [`ej02-carreteras_practice`](../../tree/ej02-carreteras_practice) | [`ej02-carreteras_solucion`](../../tree/ej02-carreteras_solucion) | pendiente |
 | ej03 | CAP | Empresa de Capacitación: cursos certificados y libres (caso individual, creado a partir de la prueba EP2) | [`ej03-capacitacion_base`](../../tree/ej03-capacitacion_base) | [`ej03-capacitacion_practice`](../../tree/ej03-capacitacion_practice) | [`ej03-capacitacion_solucion`](../../tree/ej03-capacitacion_solucion) | [`ej03-CAP_Paso02`](../../tree/ej03-CAP_Paso02) · [`ej03-CAP_Paso03`](../../tree/ej03-CAP_Paso03) |
+| ej04 | VIV | Vivero Hojas del Sur: plantas de interior y de exterior (caso individual, creado a partir del modelo EP2 «vivero» de Ejercicios_Varios_PooFx) | [`ej04-vivero_base`](../../tree/ej04-vivero_base) | [`ej04-vivero_practice`](../../tree/ej04-vivero_practice) | [`ej04-vivero_solucion`](../../tree/ej04-vivero_solucion) | [`ej04-VIV_Paso02`](../../tree/ej04-VIV_Paso02) · [`ej04-VIV_Paso03`](../../tree/ej04-VIV_Paso03) |
+| ej05 | PEL | Cine Horizonte: funciones regulares y populares (caso individual, creado a partir del modelo EP2 «peliculas» de Ejercicios_Varios_PooFx) | [`ej05-peliculas_base`](../../tree/ej05-peliculas_base) | [`ej05-peliculas_practice`](../../tree/ej05-peliculas_practice) | [`ej05-peliculas_solucion`](../../tree/ej05-peliculas_solucion) | [`ej05-PEL_Paso02`](../../tree/ej05-PEL_Paso02) · [`ej05-PEL_Paso03`](../../tree/ej05-PEL_Paso03) |
 
 ## Requisitos para correr un ejercicio
 
@@ -62,19 +64,25 @@ Las ramas de los ejercicios no contienen `docs/`.
 | ej01-excursiones | [Markdown](docs/manuales/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales/ej01-excursiones/MANUAL.pdf) |
 | ej02-carreteras | pendiente |
 | ej03-capacitacion | [Markdown](docs/manuales/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales/ej03-capacitacion/MANUAL.pdf) |
+| ej04-vivero | [Markdown](docs/manuales/ej04-vivero/MANUAL.md) · [PDF](docs/manuales/ej04-vivero/MANUAL.pdf) |
+| ej05-peliculas | [Markdown](docs/manuales/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales/ej05-peliculas/MANUAL.pdf) |
 
 | Ejercicio | Enunciado original |
 |---|---|
 | ej01-excursiones | [Word](docs/enunciados/DSY1102_EA3_Caso_Prueba_Pareja_Excursiones_Enunciado.docx) |
 | ej02-carreteras | [Word](docs/enunciados/DSY1102_EA3_Caso_Prueba_RedVial_Enunciado.docx) |
 | ej03-capacitacion | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Capacitacion_Enunciado.pdf) |
+| ej04-vivero | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Vivero_Enunciado.pdf) |
+| ej05-peliculas | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Peliculas_Enunciado.pdf) |
 
 ## Estado actual
 
-Actualizado el 29-nov-2026.
+Actualizado el 30-nov-2026.
 
 | Ejercicio | base | practice | solucion | Pasos | Manual |
 |---|---|---|---|---|---|
 | ej01-excursiones | lista | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
 | ej02-carreteras | lista | igual que la base (sin empezar) | lista, probada con MySQL 8 | pendiente | pendiente |
 | ej03-capacitacion | lista (incluye la entrega EP2 original y su corrección) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
+| ej04-vivero | lista (incluye el modelo EP2 de referencia) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
+| ej05-peliculas | lista (incluye el modelo EP2 de referencia) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
