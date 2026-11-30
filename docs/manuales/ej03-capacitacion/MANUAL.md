@@ -25,8 +25,8 @@
 | Rama del repositorio | Desde dónde se parte |
 |---|---|
 | `ej03-capacitacion_base` | Fase 0: el proyecto del docente, sin cambios. |
-| `CAP_Paso02_practice` | Fase 1 resuelta. Se desarrolla la fase 2. |
-| `CAP_Paso03_practice` | Fases 1 y 2 resueltas. Se desarrolla la fase 3. |
+| `ej03-CAP_Paso02` | Fase 1 resuelta. Se desarrolla la fase 2. |
+| `ej03-CAP_Paso03` | Fases 1 y 2 resueltas. Se desarrolla la fase 3. |
 | `ej03-capacitacion_solucion` | Las 3 fases resueltas, con tres versiones de comentarios. |
 | `ej03-capacitacion_practice` | Copia de la base para subir el avance propio. |
 
@@ -266,7 +266,7 @@ private final CursoDAO dao = new CursoDAOMySQL();
 ## Fase 2 · Lectura e inserción
 
 <div style="background:#1f3a5f;color:#ffffff;padding:12px 16px;border-radius:6px;margin:8px 0 14px 0;font-size:13.5px;">
-<b>Parte de:</b> CAP_Paso02_practice &nbsp;·&nbsp; <b>Archivo:</b> CursoDAOMySQL &nbsp;·&nbsp; <b>Resultado:</b> la tabla muestra lo almacenado y se registran cursos
+<b>Parte de:</b> ej03-CAP_Paso02 &nbsp;·&nbsp; <b>Archivo:</b> CursoDAOMySQL &nbsp;·&nbsp; <b>Resultado:</b> la tabla muestra lo almacenado y se registran cursos
 </div>
 
 <a id="p-2-0"></a>
@@ -472,7 +472,7 @@ public void insertar(Curso curso) throws PersistenciaException {
 ## Fase 3 · Actualización y eliminación
 
 <div style="background:#1f3a5f;color:#ffffff;padding:12px 16px;border-radius:6px;margin:8px 0 14px 0;font-size:13.5px;">
-<b>Parte de:</b> CAP_Paso03_practice &nbsp;·&nbsp; <b>Archivo:</b> CursoDAOMySQL &nbsp;·&nbsp; <b>Resultado:</b> CRUD completo y verificación del enunciado cumplida
+<b>Parte de:</b> ej03-CAP_Paso03 &nbsp;·&nbsp; <b>Archivo:</b> CursoDAOMySQL &nbsp;·&nbsp; <b>Resultado:</b> CRUD completo y verificación del enunciado cumplida
 </div>
 
 <a id="p-3-1"></a>

@@ -14,7 +14,7 @@ La rama `main` contiene este índice y la carpeta `docs/` (ver más abajo). **Ca
   1. con comentarios detallados (qué hace cada parte y en qué orden se resolvió);
   2. con comentarios mínimos (solo secciones);
   3. sin comentarios.
-- `SIGLA_Paso0X_practice`: el ejercicio con los pasos anteriores al X ya resueltos, para empezar a practicar desde el paso X. Su primer commit es «inicio paso anterior Y» y el último es «inicio paso X»; entre ambos hay unos pocos commits que desarrollan el paso Y.
+- `ejNN-SIGLA_Paso0X`: el ejercicio con los pasos anteriores al X ya resueltos, para empezar a practicar desde el paso X. Su primer commit es «inicio paso anterior Y» y el último es «inicio paso X»; entre ambos hay unos pocos commits que desarrollan el paso Y.
 
 ## Fases de solución (iguales para todos los ejercicios)
 
@@ -22,8 +22,8 @@ La rama `main` contiene este índice y la carpeta `docs/` (ver más abajo). **Ca
 |---|---|---|---|
 | 0 | Punto de partida | (ninguno: crear la base de datos y ejecutar) | `_base` |
 | 1 | Configuración, conexión e integración | `pom.xml` → `ConexionBD` → `XxxDAOMySQL` (esqueleto) → `MainController` | `_base` / `_practice` |
-| 2 | Lectura e inserción | `XxxDAOMySQL` (`obtenerTodos`, `insertar`) | `SIGLA_Paso02_practice` |
-| 3 | Actualización y eliminación | `XxxDAOMySQL` (`actualizar`, `eliminar`) | `SIGLA_Paso03_practice` |
+| 2 | Lectura e inserción | `XxxDAOMySQL` (`obtenerTodos`, `insertar`) | `ejNN-SIGLA_Paso02` |
+| 3 | Actualización y eliminación | `XxxDAOMySQL` (`actualizar`, `eliminar`) | `ejNN-SIGLA_Paso03` |
 
 Cada ejercicio tiene un **manual de solución** en `docs/manuales/` (Markdown y PDF tamaño carta) que sigue estas fases.
 
@@ -39,9 +39,9 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 
 | Ejercicio | Sigla | Tema | Base | Práctica | Solución | Pasos |
 |---|---|---|---|---|---|---|
-| ej01 | EXC | Ruta Austral Excursiones: trekking y kayak (caso en pareja, con Git) | [`ej01-excursiones_base`](../../tree/ej01-excursiones_base) | [`ej01-excursiones_practice`](../../tree/ej01-excursiones_practice) | [`ej01-excursiones_solucion`](../../tree/ej01-excursiones_solucion) | [`EXC_Paso02_practice`](../../tree/EXC_Paso02_practice) · [`EXC_Paso03_practice`](../../tree/EXC_Paso03_practice) |
+| ej01 | EXC | Ruta Austral Excursiones: trekking y kayak (caso en pareja, con Git) | [`ej01-excursiones_base`](../../tree/ej01-excursiones_base) | [`ej01-excursiones_practice`](../../tree/ej01-excursiones_practice) | [`ej01-excursiones_solucion`](../../tree/ej01-excursiones_solucion) | [`ej01-EXC_Paso02`](../../tree/ej01-EXC_Paso02) · [`ej01-EXC_Paso03`](../../tree/ej01-EXC_Paso03) |
 | ej02 | CAR | Red Vial: carreteras concesionadas y estatales (caso individual) | [`ej02-carreteras_base`](../../tree/ej02-carreteras_base) | [`ej02-carreteras_practice`](../../tree/ej02-carreteras_practice) | [`ej02-carreteras_solucion`](../../tree/ej02-carreteras_solucion) | pendiente |
-| ej03 | CAP | Empresa de Capacitación: cursos certificados y libres (caso individual, creado a partir de la prueba EP2) | [`ej03-capacitacion_base`](../../tree/ej03-capacitacion_base) | [`ej03-capacitacion_practice`](../../tree/ej03-capacitacion_practice) | [`ej03-capacitacion_solucion`](../../tree/ej03-capacitacion_solucion) | [`CAP_Paso02_practice`](../../tree/CAP_Paso02_practice) · [`CAP_Paso03_practice`](../../tree/CAP_Paso03_practice) |
+| ej03 | CAP | Empresa de Capacitación: cursos certificados y libres (caso individual, creado a partir de la prueba EP2) | [`ej03-capacitacion_base`](../../tree/ej03-capacitacion_base) | [`ej03-capacitacion_practice`](../../tree/ej03-capacitacion_practice) | [`ej03-capacitacion_solucion`](../../tree/ej03-capacitacion_solucion) | [`ej03-CAP_Paso02`](../../tree/ej03-CAP_Paso02) · [`ej03-CAP_Paso03`](../../tree/ej03-CAP_Paso03) |
 
 ## Requisitos para correr un ejercicio
 
