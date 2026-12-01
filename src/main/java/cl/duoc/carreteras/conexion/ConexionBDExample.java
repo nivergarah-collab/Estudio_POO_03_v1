@@ -4,11 +4,13 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+// Plantilla: copia este archivo como ConexionBD.java (clase ConexionBD) y completa tus datos.
+// ConexionBD.java está en .gitignore; al repositorio solo sube este archivo.
 /**
  * Reúne los datos de conexión a la base de datos y entrega conexiones.
  * Ninguna otra clase debe contener estos datos.
  */
-public class ConexionBD {
+public class ConexionBDExample {
 
     // =====================================================================
     // EA3: completa los datos de conexión de tu laboratorio.
@@ -21,7 +23,7 @@ public class ConexionBD {
     private static final String USUARIO = "";
     private static final String CLAVE = "";
 
-    private ConexionBD() {
+    private ConexionBDExample() {
     }
 
     /**
@@ -30,5 +32,13 @@ public class ConexionBD {
      */
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
+    }
+
+    public static void main(String[] args) {
+        try (Connection conexion = getConnection()) {
+            System.out.println("Conexión OK: " + conexion.getMetaData().getURL());
+        } catch (SQLException e) {
+            System.out.println("Error de conexión: " + e.getMessage());
+        }
     }
 }

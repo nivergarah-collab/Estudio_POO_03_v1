@@ -13,3 +13,6 @@ nbproject/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Datos de conexión locales (se sube solo ConexionBDExample.java)
+src/main/java/cl/duoc/carreteras/conexion/ConexionBD.java
