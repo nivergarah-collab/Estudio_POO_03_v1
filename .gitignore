@@ -17,3 +17,6 @@ Thumbs.db
 # Datos generados al ejecutar (EP2)
 /funciones_regulares.json
 /funciones_populares.json
+
+# Datos de conexión locales (se sube solo ConexionBDExample.java)
+src/main/java/cl/duoc/peliculas/conexion/ConexionBD.java
