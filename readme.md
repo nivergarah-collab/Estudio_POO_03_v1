@@ -25,7 +25,7 @@ La rama `main` contiene este índice y la carpeta `docs/` (ver más abajo). **Ca
 | 2 | Lectura e inserción | `XxxDAOMySQL` (`obtenerTodos`, `insertar`) | `ejNN-SIGLA_Paso02` |
 | 3 | Actualización y eliminación | `XxxDAOMySQL` (`actualizar`, `eliminar`) | `ejNN-SIGLA_Paso03` |
 
-Cada ejercicio tiene un **manual de solución** en `docs/manuales/` (Markdown y PDF tamaño carta) que sigue estas fases.
+Cada ejercicio tiene un **manual de solución** que sigue estas fases: en `docs/manuales_compendio/` están todos los PDF juntos, y en `docs/manuales_bruto/` las fuentes (Markdown, PDF e imágenes).
 
 Reglas del juego:
 
@@ -54,18 +54,28 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 
 ## Carpeta docs/ (solo en main)
 
-- `docs/manuales/`: un manual de solución por ejercicio (Markdown, PDF e imágenes).
+- `docs/manuales_compendio/`: **solo PDF, todos sueltos en la carpeta**: el manual de cada ejercicio (`ejNN_MANUAL.pdf`) y la guía tutorial EA3 (completa y en tres partes). Es la carpeta para leer o descargar.
+- `docs/manuales_bruto/`: las fuentes. Una subcarpeta por ejercicio (`MANUAL.md`, `ejNN_MANUAL.pdf` e `img/`) y `guias/` con la guía tutorial en Markdown y PDF.
 - `docs/enunciados/`: los enunciados originales (Word para los existentes, PDF para los nuevos). Se versiona. La transcripción de cada enunciado vive en la raíz de su rama (`ENUNCIADO.md`).
 
 Las ramas de los ejercicios no contienen `docs/`.
 
 | Ejercicio | Manual |
 |---|---|
-| ej01-excursiones | [Markdown](docs/manuales/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales/ej01-excursiones/ej01_MANUAL.pdf) |
+| ej01-excursiones | [Markdown](docs/manuales_bruto/ej01-excursiones/MANUAL.md) · [PDF](docs/manuales_bruto/ej01-excursiones/ej01_MANUAL.pdf) |
 | ej02-carreteras | pendiente |
-| ej03-capacitacion | [Markdown](docs/manuales/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales/ej03-capacitacion/ej03_MANUAL.pdf) |
-| ej04-vivero | [Markdown](docs/manuales/ej04-vivero/MANUAL.md) · [PDF](docs/manuales/ej04-vivero/ej04_MANUAL.pdf) |
-| ej05-peliculas | [Markdown](docs/manuales/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales/ej05-peliculas/ej05_MANUAL.pdf) |
+| ej03-capacitacion | [Markdown](docs/manuales_bruto/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales_bruto/ej03-capacitacion/ej03_MANUAL.pdf) |
+| ej04-vivero | [Markdown](docs/manuales_bruto/ej04-vivero/MANUAL.md) · [PDF](docs/manuales_bruto/ej04-vivero/ej04_MANUAL.pdf) |
+| ej05-peliculas | [Markdown](docs/manuales_bruto/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales_bruto/ej05-peliculas/ej05_MANUAL.pdf) |
+
+**Guía tutorial EA3** (basada en ej03-capacitacion; enseña JDBC, DAO, los conceptos de Java de las soluciones, cómo adaptar a otro caso, ejercicios en papel y plantilla para memorizar). La versión completa es la unión de las tres partes, con el mismo texto y código.
+
+| Documento | Archivos |
+|---|---|
+| Guía completa (83 págs.) | [Markdown](docs/manuales_bruto/guias/Guia_Tutorial_EA3_Completa.md) · [PDF](docs/manuales_compendio/Guia_Tutorial_EA3_Completa.pdf) |
+| Parte 1 · Fundamentos (módulos 1–4) | [Markdown](docs/manuales_bruto/guias/Guia_EA3_Parte1_Fundamentos.md) · [PDF](docs/manuales_compendio/Guia_EA3_Parte1_Fundamentos.pdf) |
+| Parte 2 · JDBC, DAO y Capacitación (módulos 5–11) | [Markdown](docs/manuales_bruto/guias/Guia_EA3_Parte2_JDBC_DAO_Capacitacion.md) · [PDF](docs/manuales_compendio/Guia_EA3_Parte2_JDBC_DAO_Capacitacion.pdf) |
+| Parte 3 · Adaptar, ejercicios y plantilla (módulos 12–15) | [Markdown](docs/manuales_bruto/guias/Guia_EA3_Parte3_Adaptar_Ejercicios_Plantilla.md) · [PDF](docs/manuales_compendio/Guia_EA3_Parte3_Adaptar_Ejercicios_Plantilla.pdf) |
 
 | Ejercicio | Enunciado original |
 |---|---|
