@@ -17,3 +17,6 @@ Thumbs.db
 # Datos generados al ejecutar (EP2)
 /interiores.json
 /exteriores.json
+
+# Datos de conexión locales (se sube solo ConexionBDExample.java)
+src/main/java/cl/duoc/vivero/conexion/ConexionBD.java
