@@ -17,3 +17,6 @@ Thumbs.db
 # Datos generados al ejecutar (EP2)
 cursos_certificados.json
 cursos_libres.json
+
+# Datos de conexión locales (se sube solo ConexionBDExample.java)
+src/main/java/cl/duoc/capacitacion/conexion/ConexionBD.java
