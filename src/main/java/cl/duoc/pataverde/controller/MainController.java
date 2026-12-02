@@ -1,6 +1,7 @@
 package cl.duoc.pataverde.controller;
 
 import cl.duoc.pataverde.dao.MascotaDAO;
+import cl.duoc.pataverde.dao.MascotaDAOMySQL;
 import cl.duoc.pataverde.dao.PersistenciaException;
 import cl.duoc.pataverde.model.Gato;
 import cl.duoc.pataverde.model.Mascota;
@@ -30,7 +31,7 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    private final MascotaDAO dao = null;
+    private final MascotaDAO dao = new MascotaDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
