@@ -28,6 +28,13 @@ public class MascotaDAOMySQL implements MascotaDAO {
             "INSERT INTO mascota (id_tipo, nombre, edad, peso, raza, vacunado, "
             + "disponible_adopcion, vive_exterior) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_UPDATE =
+            "UPDATE mascota SET id_tipo = ?, nombre = ?, edad = ?, peso = ?, raza = ?, "
+            + "vacunado = ?, disponible_adopcion = ?, vive_exterior = ? "
+            + "WHERE id = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM mascota WHERE id = ?";
+
     // Obtener todas
     @Override
     public List<Mascota> obtenerTodos() throws PersistenciaException {
@@ -59,13 +66,34 @@ public class MascotaDAOMySQL implements MascotaDAO {
     // Actualizar
     @Override
     public void actualizar(Mascota mascota) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_UPDATE)) {
+            asignarParametros(ps, mascota);
+            ps.setInt(9, mascota.getId());
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar la mascota " + mascota.getNombre() + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo actualizar: no existe la mascota con id " + mascota.getId() + ".");
+        }
     }
 
     // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        int filas;
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, id);
+            filas = ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar la mascota con id " + id + ".", e);
+        }
+        if (filas == 0) {
+            throw new PersistenciaException("No se pudo eliminar: no existe la mascota con id " + id + ".");
+        }
     }
 
     // Apoyo: fila -> objeto
