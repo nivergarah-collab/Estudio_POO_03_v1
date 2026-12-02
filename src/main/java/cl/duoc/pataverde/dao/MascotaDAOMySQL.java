@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +23,10 @@ public class MascotaDAOMySQL implements MascotaDAO {
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, nombre, edad, peso, raza, vacunado, disponible_adopcion, "
             + "vive_exterior FROM mascota ORDER BY id";
+
+    private static final String SQL_INSERT =
+            "INSERT INTO mascota (id_tipo, nombre, edad, peso, raza, vacunado, "
+            + "disponible_adopcion, vive_exterior) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     // Obtener todas
     @Override
@@ -42,7 +47,13 @@ public class MascotaDAOMySQL implements MascotaDAO {
     // Insertar
     @Override
     public void insertar(Mascota mascota) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
+            asignarParametros(ps, mascota);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo insertar la mascota " + mascota.getNombre() + ".", e);
+        }
     }
 
     // Actualizar
@@ -77,5 +88,25 @@ public class MascotaDAOMySQL implements MascotaDAO {
         }
         mascota.setId(rs.getInt("id"));
         return mascota;
+    }
+
+    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
+    private void asignarParametros(PreparedStatement ps, Mascota mascota) throws SQLException {
+        ps.setString(2, mascota.getNombre());
+        ps.setInt(3, mascota.getEdad());
+        ps.setDouble(4, mascota.getPeso());
+        if (mascota instanceof Perro perro) {
+            ps.setInt(1, TIPO_PERRO);
+            ps.setString(5, perro.getRaza());
+            ps.setBoolean(6, perro.isVacunado());
+            ps.setBoolean(7, perro.isDisponibleAdopcion());
+            ps.setNull(8, Types.BOOLEAN);
+        } else if (mascota instanceof Gato gato) {
+            ps.setInt(1, TIPO_GATO);
+            ps.setNull(5, Types.VARCHAR);
+            ps.setNull(6, Types.BOOLEAN);
+            ps.setNull(7, Types.BOOLEAN);
+            ps.setBoolean(8, gato.isViveExterior());
+        }
     }
 }
