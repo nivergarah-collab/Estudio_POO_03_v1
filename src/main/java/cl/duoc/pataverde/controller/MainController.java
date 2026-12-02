@@ -26,11 +26,6 @@ import java.util.Locale;
  */
 public class MainController {
 
-    // =====================================================================
-    // EP3: asigna aquí tu implementación de MascotaDAO
-    //      (por ejemplo: = new MiImplementacionDAO();).
-    //      No es necesario modificar ninguna otra parte de esta clase.
-    // =====================================================================
     private final MascotaDAO dao = new MascotaDAOMySQL();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");

@@ -14,12 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MascotaDAOMySQL implements MascotaDAO {
-
-    // Tipos de la tabla tipo_mascota
     private static final int TIPO_PERRO = 1;
     private static final int TIPO_GATO = 2;
 
-    // Sentencias SQL
     private static final String SQL_SELECT =
             "SELECT id, id_tipo, nombre, edad, peso, raza, vacunado, disponible_adopcion, "
             + "vive_exterior FROM mascota ORDER BY id";
@@ -35,7 +32,6 @@ public class MascotaDAOMySQL implements MascotaDAO {
 
     private static final String SQL_DELETE = "DELETE FROM mascota WHERE id = ?";
 
-    // Obtener todas
     @Override
     public List<Mascota> obtenerTodos() throws PersistenciaException {
         List<Mascota> mascotas = new ArrayList<>();
@@ -51,7 +47,6 @@ public class MascotaDAOMySQL implements MascotaDAO {
         return mascotas;
     }
 
-    // Insertar
     @Override
     public void insertar(Mascota mascota) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
@@ -63,7 +58,6 @@ public class MascotaDAOMySQL implements MascotaDAO {
         }
     }
 
-    // Actualizar
     @Override
     public void actualizar(Mascota mascota) throws PersistenciaException {
         int filas;
@@ -80,7 +74,6 @@ public class MascotaDAOMySQL implements MascotaDAO {
         }
     }
 
-    // Eliminar
     @Override
     public void eliminar(int id) throws PersistenciaException {
         int filas;
@@ -96,7 +89,6 @@ public class MascotaDAOMySQL implements MascotaDAO {
         }
     }
 
-    // Apoyo: fila -> objeto
     private Mascota crearMascota(ResultSet rs) throws SQLException {
         Mascota mascota;
         if (rs.getInt("id_tipo") == TIPO_PERRO) {
@@ -118,7 +110,6 @@ public class MascotaDAOMySQL implements MascotaDAO {
         return mascota;
     }
 
-    // Apoyo: objeto -> parámetros 1 a 8 (insertar y actualizar)
     private void asignarParametros(PreparedStatement ps, Mascota mascota) throws SQLException {
         ps.setString(2, mascota.getNombre());
         ps.setInt(3, mascota.getEdad());
