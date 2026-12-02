@@ -68,7 +68,7 @@ Las ramas de los ejercicios no contienen `docs/`.
 | ej03-capacitacion | [Markdown](docs/manuales_bruto/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales_bruto/ej03-capacitacion/ej03_MANUAL.pdf) |
 | ej04-vivero | [Markdown](docs/manuales_bruto/ej04-vivero/MANUAL.md) · [PDF](docs/manuales_bruto/ej04-vivero/ej04_MANUAL.pdf) |
 | ej05-peliculas | [Markdown](docs/manuales_bruto/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales_bruto/ej05-peliculas/ej05_MANUAL.pdf) |
-| ej06-pataverde | pendiente |
+| ej06-pataverde | [Markdown v2](docs/manuales_bruto/ej06-pataverde/MANUAL_v2.md) (formato por fases y pasos; sin PDF) |
 
 **Guía tutorial EA3** (basada en ej03-capacitacion; enseña JDBC, DAO, los conceptos de Java de las soluciones, cómo adaptar a otro caso, ejercicios en papel y plantilla para memorizar). La versión completa es la unión de las tres partes, con el mismo texto y código.
 
@@ -99,4 +99,4 @@ Actualizado el 1-dic-2026.
 | ej03-capacitacion | lista (incluye la entrega EP2 original y su corrección) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
 | ej04-vivero | lista (incluye el modelo EP2 de referencia) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
 | ej05-peliculas | lista (incluye el modelo EP2 de referencia) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
-| ej06-pataverde | lista (proyecto del docente sin cambios, más el enunciado transcrito) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | pendiente |
+| ej06-pataverde | lista (proyecto del docente sin cambios, más el enunciado transcrito) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo (v2, solo Markdown) |
