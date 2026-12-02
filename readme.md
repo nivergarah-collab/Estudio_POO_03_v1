@@ -44,6 +44,7 @@ Para descargar un ejercicio, cambia a su rama con el selector de ramas de GitHub
 | ej03 | CAP | Empresa de Capacitación: cursos certificados y libres (caso individual, creado a partir de la prueba EP2) | [`ej03-capacitacion_base`](../../tree/ej03-capacitacion_base) | [`ej03-capacitacion_practice`](../../tree/ej03-capacitacion_practice) | [`ej03-capacitacion_solucion`](../../tree/ej03-capacitacion_solucion) | [`ej03-CAP_Paso02`](../../tree/ej03-CAP_Paso02) · [`ej03-CAP_Paso03`](../../tree/ej03-CAP_Paso03) |
 | ej04 | VIV | Vivero Hojas del Sur: plantas de interior y de exterior (caso individual, creado a partir del modelo EP2 «vivero» de Ejercicios_Varios_PooFx) | [`ej04-vivero_base`](../../tree/ej04-vivero_base) | [`ej04-vivero_practice`](../../tree/ej04-vivero_practice) | [`ej04-vivero_solucion`](../../tree/ej04-vivero_solucion) | [`ej04-VIV_Paso02`](../../tree/ej04-VIV_Paso02) · [`ej04-VIV_Paso03`](../../tree/ej04-VIV_Paso03) |
 | ej05 | PEL | Cine Horizonte: funciones regulares y populares (caso individual, creado a partir del modelo EP2 «peliculas» de Ejercicios_Varios_PooFx) | [`ej05-peliculas_base`](../../tree/ej05-peliculas_base) | [`ej05-peliculas_practice`](../../tree/ej05-peliculas_practice) | [`ej05-peliculas_solucion`](../../tree/ej05-peliculas_solucion) | [`ej05-PEL_Paso02`](../../tree/ej05-PEL_Paso02) · [`ej05-PEL_Paso03`](../../tree/ej05-PEL_Paso03) |
+| ej06 | PAT | Clínica Veterinaria PataVerde: perros y gatos (taller 07 de la tutoría, caso individual; la base es el proyecto PataVerde_EP3_Base tal cual lo entregó el docente) | [`ej06-pataverde_base`](../../tree/ej06-pataverde_base) | [`ej06-pataverde_practice`](../../tree/ej06-pataverde_practice) | [`ej06-pataverde_solucion`](../../tree/ej06-pataverde_solucion) | [`ej06-PAT_Paso02`](../../tree/ej06-PAT_Paso02) · [`ej06-PAT_Paso03`](../../tree/ej06-PAT_Paso03) |
 
 ## Requisitos para correr un ejercicio
 
@@ -67,6 +68,7 @@ Las ramas de los ejercicios no contienen `docs/`.
 | ej03-capacitacion | [Markdown](docs/manuales_bruto/ej03-capacitacion/MANUAL.md) · [PDF](docs/manuales_bruto/ej03-capacitacion/ej03_MANUAL.pdf) |
 | ej04-vivero | [Markdown](docs/manuales_bruto/ej04-vivero/MANUAL.md) · [PDF](docs/manuales_bruto/ej04-vivero/ej04_MANUAL.pdf) |
 | ej05-peliculas | [Markdown](docs/manuales_bruto/ej05-peliculas/MANUAL.md) · [PDF](docs/manuales_bruto/ej05-peliculas/ej05_MANUAL.pdf) |
+| ej06-pataverde | pendiente |
 
 **Guía tutorial EA3** (basada en ej03-capacitacion; enseña JDBC, DAO, los conceptos de Java de las soluciones, cómo adaptar a otro caso, ejercicios en papel y plantilla para memorizar). La versión completa es la unión de las tres partes, con el mismo texto y código.
 
@@ -84,10 +86,11 @@ Las ramas de los ejercicios no contienen `docs/`.
 | ej03-capacitacion | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Capacitacion_Enunciado.pdf) |
 | ej04-vivero | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Vivero_Enunciado.pdf) |
 | ej05-peliculas | [PDF](docs/enunciados/DSY1102_EA3_Caso_Prueba_Peliculas_Enunciado.pdf) |
+| ej06-pataverde | [Word](docs/enunciados/DSY1102_EA3_Taller07_PataVerde_Enunciado.docx) · [PDF](docs/enunciados/DSY1102_EA3_Taller07_PataVerde_Enunciado.pdf) |
 
 ## Estado actual
 
-Actualizado el 30-nov-2026.
+Actualizado el 1-dic-2026.
 
 | Ejercicio | base | practice | solucion | Pasos | Manual |
 |---|---|---|---|---|---|
@@ -96,3 +99,4 @@ Actualizado el 30-nov-2026.
 | ej03-capacitacion | lista (incluye la entrega EP2 original y su corrección) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
 | ej04-vivero | lista (incluye el modelo EP2 de referencia) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
 | ej05-peliculas | lista (incluye el modelo EP2 de referencia) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | listo |
+| ej06-pataverde | lista (proyecto del docente sin cambios, más el enunciado transcrito) | igual que la base (sin empezar) | lista, probada con MySQL 8 | Paso02 y Paso03 listos | pendiente |
